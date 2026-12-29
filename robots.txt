@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://gonzalezfranco.netlify.app/sitemap-index.xml
+Sitemap: https://gonzalezfranco.com.ar/sitemap-index.xml
