@@ -10,3 +10,7 @@ dist/
 
 # Copia local de la rama publicada (la crea npm run publicar)
 .publicar/
+
+# Enlace a los módulos y registro de videos ya subidos
+node_modules
+.videos-subidos.json
