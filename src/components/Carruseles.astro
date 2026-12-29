@@ -1,0 +1,88 @@
+---
+import Imagen from './Imagen.astro';
+import { datosImagen } from '../lib/imagenes';
+
+interface Props {
+  carruseles: { titulo: string; texto: string; imagenes: (string | { src: string; alt?: string })[] }[];
+  carpeta: string;
+}
+const { carruseles, carpeta } = Astro.props;
+---
+
+<!-- Piezas gráficas en formato carrusel (4:5). Las placas van pegadas para que el diseño continúe de una a otra. -->
+{
+  carruseles.length > 0 && (
+    <section aria-labelledby="titulo-carruseles" class="mt-12 md:mt-14 lg:mt-20">
+      <p class="eyebrow mb-3">Diseño para redes</p>
+      <h2 id="titulo-carruseles" class="mb-8 font-display text-4xl leading-none font-semibold md:text-[46px]">
+        Realización de piezas gráficas
+      </h2>
+      {carruseles.map((c) => (
+        <div class="carrusel mb-12 last:mb-0">
+          <div class="mb-5 flex items-end justify-between gap-6">
+            <div>
+              <h3 class="font-display text-[26px] leading-[1.1] font-semibold">{c.titulo}</h3>
+              {c.texto && <p class="mt-1.5 max-w-[640px] leading-normal text-muted">{c.texto}</p>}
+            </div>
+            <div class="hidden shrink-0 gap-3 md:flex">
+              {[
+                { dir: -1, nombre: 'Placa anterior', flecha: '←' },
+                { dir: 1, nombre: 'Placa siguiente', flecha: '→' },
+              ].map((b) => (
+                <button
+                  type="button"
+                  data-dir={b.dir}
+                  aria-label={b.nombre}
+                  class="flex size-12 items-center justify-center rounded-full border border-line text-xl transition-opacity hover:text-accent disabled:opacity-35"
+                >
+                  <span aria-hidden="true">{b.flecha}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+          <ul
+            class="pista flex snap-x snap-mandatory overflow-x-auto rounded-ui"
+            tabindex="0"
+            role="list"
+            aria-label={`Carrusel: ${c.titulo}. ${c.imagenes.length} placas`}
+          >
+            {c.imagenes.map((img, i) => (
+              <li class="w-[82%] shrink-0 snap-start sm:w-[46%] lg:w-[31%]">
+                <Imagen
+                  src={datosImagen(img).src}
+                  carpeta={carpeta}
+                  alt={datosImagen(img).alt || `${c.titulo}, placa ${i + 1}`}
+                  sizes="(min-width: 1024px) 31vw, (min-width: 640px) 46vw, 82vw"
+                  clase="block aspect-[4/5] w-full object-cover"
+                />
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </section>
+  )
+}
+
+<script>
+  document.querySelectorAll<HTMLElement>('.carrusel').forEach((c) => {
+    const pista = c.querySelector<HTMLElement>('.pista')!;
+    const botones = [...c.querySelectorAll<HTMLButtonElement>('[data-dir]')];
+    const suave = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reflejar = () => {
+      const fin = pista.scrollWidth - pista.clientWidth;
+      botones.forEach((b) => (b.disabled = b.dataset.dir === '1' ? pista.scrollLeft >= fin - 2 : pista.scrollLeft <= 2));
+    };
+    botones.forEach((b) =>
+      b.addEventListener('click', () =>
+        pista.scrollBy({
+          left: Number(b.dataset.dir) * (pista.firstElementChild as HTMLElement).offsetWidth,
+          behavior: suave ? 'smooth' : 'auto',
+        }),
+      ),
+    );
+    pista.addEventListener('scroll', reflejar, { passive: true });
+    addEventListener('resize', reflejar);
+    reflejar();
+  });
+</script>

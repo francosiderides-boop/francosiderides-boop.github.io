@@ -64,6 +64,11 @@ const proyectos = defineCollection({
       .array(z.object({ titulo: z.string(), texto, imagen: z.string(), video: z.string(), duracion: texto }))
       .nullish()
       .transform((v) => v ?? []),
+    // Piezas gráficas en formato carrusel (placas 4:5)
+    carruseles: z
+      .array(z.object({ titulo: z.string(), texto, imagenes: z.array(imagen) }))
+      .nullish()
+      .transform((v) => v ?? []),
     destacado: z.boolean().default(false),
     // Los borradores se ven en modo local pero no se publican
     publicado: z.boolean().default(true),

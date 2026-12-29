@@ -5,6 +5,7 @@ import VideoEmbebido from '../../components/VideoEmbebido.astro';
 import Imagen from '../../components/Imagen.astro';
 import Proceso from '../../components/Proceso.astro';
 import Disenos from '../../components/Disenos.astro';
+import Carruseles from '../../components/Carruseles.astro';
 import Cortes from '../../components/Cortes.astro';
 import Galeria from '../../components/Galeria.astro';
 import FichaTecnica from '../../components/FichaTecnica.astro';
@@ -126,6 +127,7 @@ const descripcion = data.sinopsis || `${data.titulo} (${data.anio}) — ${textoC
 
       <Proceso pasos={data.proceso} />
       <Disenos disenos={data.disenos} carpeta={carpeta} />
+      <Carruseles carruseles={data.carruseles} carpeta={carpeta} />
       <Cortes cortes={data.cortes} carpeta={carpeta} proyecto={data.titulo} />
       <Galeria stills={data.stills} carpeta={carpeta} titulo={data.titulo} vertical={vertical} />
 
