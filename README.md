@@ -15,7 +15,6 @@ Esta guía está pensada para alguien **sin conocimientos técnicos**. Seguí lo
 5. [Activar el formulario de contacto](#5-activar-el-formulario-de-contacto)
 6. [Importar tus proyectos desde Behance](#6-importar-tus-proyectos-desde-behance)
 7. [Publicar el sitio en internet](#7-publicar-el-sitio-en-internet)
-8. [Conectar tu propio dominio](#8-conectar-tu-propio-dominio)
 9. [Si algo no funciona](#9-si-algo-no-funciona)
 
 ---
@@ -235,33 +234,6 @@ Ese comando sube los videos nuevos, publica el sitio y guarda una copia en GitHu
 - **Espacio:** Cloudflare R2 da 10 GB gratis por mes.
 - **Dominio:** se renueva una vez por año en nic.ar. Vence el 29/12/2027.
 - **Direcciones viejas:** gonzalezfranco.netlify.app y la de GitHub Pages redirigen a la nueva.
-
-## 8. Conectar tu propio dominio
-
-> **Esto no es gratis.** Un dominio propio (ej. `francogonzalez.com`) se paga por año. Si querés mantener todo en $0, usá la dirección gratuita `francosiderides-boop.github.io` y salteá esta sección.
-
-**En GitHub Pages:**
-
-1. En GitHub → tu repositorio → **Settings → Pages → Custom domain**, escribí tu dominio y tocá **Save**.
-2. En el panel DNS de donde compraste el dominio, cargá los registros que indica la [guía de GitHub](https://docs.github.com/es/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site): un **CNAME** para `www` que apunte a `francosiderides-boop.github.io`, y los registros **A** que figuran ahí para el dominio sin `www`.
-3. Cuando GitHub muestre el dominio como verificado, marcá **Enforce HTTPS**.
-
-Para Netlify o Vercel: primero comprá el dominio (por ejemplo en [nic.ar](https://nic.ar) para `.com.ar`, o en Namecheap, Porkbun o GoDaddy para `.com`).
-
-**En Netlify:**
-
-1. Entrá a tu sitio → **Domain management → Add a domain** y escribí tu dominio (ej. `francogonzalez.com`).
-2. Netlify te va a mostrar los datos para configurar. La forma más simple es elegir **Set up Netlify DNS**: te da 4 direcciones de "nameservers" (ej. `dns1.p01.nsone.net`).
-3. Entrá al panel de donde compraste el dominio, buscá la opción **DNS / Nameservers / Delegación** y reemplazá los que hay por los de Netlify.
-4. Esperá (puede tardar desde minutos hasta 48 horas). Netlify activa el candado de seguridad (HTTPS) solo.
-
-**En Vercel:**
-
-1. Entrá al proyecto → **Settings → Domains** → escribí tu dominio → **Add**.
-2. Vercel te muestra qué registros cargar: normalmente un registro **A** para `francogonzalez.com` y un **CNAME** para `www`. **Copiá los valores exactos que te muestra Vercel** en esa pantalla.
-3. Cargalos en el panel DNS de donde compraste el dominio. Esperá a que Vercel muestre "Valid Configuration".
-
-**Al terminar**, poné el dominio en `config/sitio.json` → `"url"` y volvé a publicar. Así Google y las redes sociales usan la dirección correcta.
 
 ## 9. Si algo no funciona
 
