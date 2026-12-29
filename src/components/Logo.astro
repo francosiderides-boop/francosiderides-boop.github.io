@@ -1,0 +1,11 @@
+---
+// Logo: tres pistas de una línea de tiempo que forman una F y una G. Toma el color del texto.
+interface Props {
+  clase?: string;
+}
+const { clase = 'size-6' } = Astro.props;
+---
+
+<svg aria-hidden="true" viewBox="6 6 88 88" fill="currentColor" class:list={['shrink-0', clase]}>
+  <path d="M6.65 28A28 28 0 0 1 34 6H94V28ZM6 39H54V61H6ZM65 39H94V61H65ZM6 72H28V94H6ZM39 72H93.35A28 28 0 0 1 66 94H39Z"></path>
+</svg>

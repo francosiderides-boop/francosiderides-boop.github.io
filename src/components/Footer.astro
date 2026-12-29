@@ -1,4 +1,5 @@
 ---
+import Logo from './Logo.astro';
 import { sitio, enlaceEmail, enlaceWhatsApp } from '../lib/sitio';
 const anio = new Date().getFullYear();
 // Cierre como los créditos finales de una película
@@ -29,5 +30,6 @@ const creditos = [
       ))
     }
   </dl>
-  <p class="mt-10 text-center text-[15px] text-muted">© {anio} {sitio.nombre}. {sitio.ciudad}, Argentina.</p>
+  <Logo clase="mx-auto mt-14 size-9" />
+  <p class="mt-6 text-center text-[15px] text-muted">© {anio} {sitio.nombre}. {sitio.ciudad}, Argentina.</p>
 </footer>
