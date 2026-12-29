@@ -7,13 +7,13 @@ slug: "hijos-de-la-desdicha"
 anio: 2026
 categorias:
   - Ficción
-rol: "Dirección · Guion · Producción"
+rol: "Dirección · Guion · Producción · Montaje"
 cliente: "" # COMPLETAR
 duracion: "" # COMPLETAR (ej. 3:42 o 14 min)
 destacado: false
 publicado: true
 
-sinopsis: "Dirección, guion y producción del cortometraje llamado \"Hijos de la
+sinopsis: "Dirección, guion, producción y montaje del cortometraje llamado \"Hijos de la
   desdicha\", que aborda la problemática de la ludopatía infantil."
 
 video: "https://www.instagram.com/p/DDu3Y2hxuAF/"

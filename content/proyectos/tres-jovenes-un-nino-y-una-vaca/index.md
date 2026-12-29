@@ -7,7 +7,7 @@ slug: "tres-jovenes-un-nino-y-una-vaca"
 anio: 2022
 categorias:
   - Ficción
-rol: "Codirección · Coguionista"
+rol: "Codirección · Coguionista · Montaje"
 cliente: "" # COMPLETAR
 duracion: "15:12"
 destacado: true
