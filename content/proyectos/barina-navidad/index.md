@@ -1,5 +1,5 @@
 ---
-titulo: "Barina: spot de Navidad"
+titulo: "Barina: backstage del spot de Navidad"
 slug: barina-navidad
 anio: 2026
 categorias: [Comerciales]
@@ -10,7 +10,7 @@ destacado: false
 publicado: true
 formato: vertical
 
-sinopsis: Spot de Navidad para Barina, junto a su detrás de escena. Arriba se ve la pieza terminada y abajo, cómo se filmó.
+sinopsis: Backstage del spot de Navidad de Barina. Arriba se ve la pieza terminada y abajo, cómo se filmó cada toma.
 
 video: /proyectos/barina-navidad/video.mp4
 miniatura: ./miniatura.jpg
@@ -20,7 +20,7 @@ stills:
   - src: ./still-1.jpg
     alt: Papá Noel dormido en el auto, y abajo la cámara que lo filma
   - src: ./still-2.jpg
-    alt: Tres chicos frente al arbolito, y abajo el detrás de escena de la toma
+    alt: Tres chicos frente al arbolito, y abajo el backstage de la toma
   - src: ./still-3.jpg
     alt: Una mujer en la cocina, y abajo la cámara durante la filmación
 
