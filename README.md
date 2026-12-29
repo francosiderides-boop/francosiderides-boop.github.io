@@ -90,6 +90,14 @@ fichaExtra:                           # opcional: más datos para la ficha técn
 Opcional: lo que escribas acá abajo aparece en la página, después de la sinopsis.
 ```
 
+**Secciones opcionales** (mirá `content/proyectos/impacto-ia/index.md` como ejemplo):
+
+- `proceso`: explica el trabajo punto por punto. Cada punto lleva `titulo` y `texto`.
+- `disenos`: muestra por separado las piezas gráficas. Cada una lleva `titulo`, `texto`, `imagen` y, si está animada, un `video` corto que se repite sin sonido.
+- `cortes`: versiones verticales para redes, con `titulo`, `imagen`, `video` y `duracion`.
+
+Los videos propios van en `public/proyectos/<nombre-del-proyecto>/` y no pueden pesar más de 100 MB cada uno (límite de GitHub).
+
 **Reglas importantes:**
 
 - Respetá los dos guiones y los espacios del principio de cada línea: son parte del formato.

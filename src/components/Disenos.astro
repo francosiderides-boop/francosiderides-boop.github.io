@@ -1,0 +1,114 @@
+---
+import Imagen from './Imagen.astro';
+import { urlEmbebida } from '../lib/video';
+
+interface Props {
+  disenos: { titulo: string; texto: string; video: string; imagen: string }[];
+  carpeta: string;
+}
+const { disenos, carpeta } = Astro.props;
+---
+
+<!--
+  Piezas gráficas animadas: clips cortos sin sonido que se repiten mientras están en pantalla.
+  El video se descarga recién al acercarse; quien prefiere menos movimiento ve la imagen quieta.
+-->
+{
+  disenos.length > 0 && (
+    <section aria-labelledby="titulo-disenos" class="mt-12 md:mt-14 lg:mt-20">
+      <p class="eyebrow mb-3">Gráfica animada</p>
+      <h2 id="titulo-disenos" class="mb-8 font-display text-4xl leading-none font-semibold md:text-[46px]">
+        Diseños para el programa
+      </h2>
+      <ul class="grid grid-cols-1 gap-x-8 gap-y-10 md:grid-cols-2 lg:gap-x-9 lg:gap-y-12">
+        {disenos.map((d) => (
+          <li>
+            <div class="diseno relative aspect-video overflow-hidden rounded-ui bg-bg2" data-src={urlEmbebida(d.video)?.src}>
+              <Imagen
+                src={d.imagen}
+                carpeta={carpeta}
+                alt={d.titulo}
+                sizes="(min-width: 768px) 50vw, 100vw"
+                clase="absolute inset-0 size-full object-cover"
+              />
+              {/* Arriba a la izquierda: zócalos, frases y mosca ocupan las otras esquinas */}
+              {d.video && (
+                <button
+                  type="button"
+                  data-pausa
+                  aria-label={`Reproducir animación: ${d.titulo}`}
+                  class="absolute top-2 left-2 z-10 flex size-12 items-center justify-center rounded-full bg-black/60 text-white"
+                >
+                  <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                    <path class="ico-play" d="M4 2v12l10-6z" />
+                    <path class="ico-pausa" d="M3 2h4v12H3zM9 2h4v12H9z" />
+                  </svg>
+                </button>
+              )}
+            </div>
+            <h3 class="mt-4 font-display text-[26px] leading-[1.1] font-semibold">{d.titulo}</h3>
+            {d.texto && <p class="mt-1.5 max-w-[560px] leading-normal text-muted">{d.texto}</p>}
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
+
+<style>
+  .ico-pausa,
+  .diseno[data-activo] .ico-play {
+    display: none;
+  }
+  .diseno[data-activo] .ico-pausa {
+    display: block;
+  }
+</style>
+
+<script>
+  const menosMovimiento = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  document.querySelectorAll<HTMLElement>('.diseno[data-src]').forEach((caja) => {
+    const boton = caja.querySelector<HTMLButtonElement>('[data-pausa]')!;
+    const nombre = boton.getAttribute('aria-label')!.replace('Reproducir animación: ', '');
+    let video: HTMLVideoElement | null = null;
+    let pausadoAMano = menosMovimiento;
+
+    const reproducir = () => {
+      if (!video) {
+        video = document.createElement('video');
+        video.src = caja.dataset.src!;
+        video.muted = true;
+        video.loop = true;
+        video.playsInline = true;
+        video.setAttribute('aria-hidden', 'true');
+        video.className = 'absolute inset-0 size-full object-cover';
+        // El botón refleja siempre el estado real del video
+        const reflejar = () => {
+          const activo = !video!.paused;
+          caja.toggleAttribute('data-activo', activo);
+          boton.setAttribute('aria-label', `${activo ? 'Pausar' : 'Reproducir'} animación: ${nombre}`);
+        };
+        video.addEventListener('play', reflejar);
+        video.addEventListener('pause', reflejar);
+        // Si no carga, queda la imagen quieta
+        video.addEventListener('error', () => video!.remove());
+        caja.insertBefore(video, boton);
+      }
+      video.play().catch(() => {});
+    };
+
+    boton.addEventListener('click', () => {
+      pausadoAMano = !!video && !video.paused;
+      pausadoAMano ? video!.pause() : reproducir();
+    });
+
+    new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting) !pausadoAMano && reproducir();
+        else video?.pause();
+      },
+      { threshold: 0.35 },
+    ).observe(caja);
+  });
+</script>

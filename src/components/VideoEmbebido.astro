@@ -9,8 +9,10 @@ interface Props {
   carpeta: string;
   duracion?: string;
   vertical?: boolean;
+  /** false si no es el video principal: la portada se carga al acercarse */
+  prioridad?: boolean;
 }
-const { url, titulo, poster, carpeta, duracion, vertical = false } = Astro.props;
+const { url, titulo, poster, carpeta, duracion, vertical = false, prioridad = true } = Astro.props;
 const embed = urlEmbebida(url);
 const etiqueta = embed?.plataforma === 'archivo' ? 'Video' : embed?.plataforma;
 ---
@@ -34,7 +36,7 @@ const etiqueta = embed?.plataforma === 'archivo' ? 'Video' : embed?.plataforma;
     alt=""
     sizes={vertical ? '(min-width: 768px) 480px, 100vw' : '(min-width: 1440px) 1360px, 100vw'}
     clase="absolute inset-0 size-full object-cover"
-    prioridad
+    prioridad={prioridad}
   />
   {
     embed ? (

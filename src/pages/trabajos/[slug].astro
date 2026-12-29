@@ -3,6 +3,9 @@ import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import VideoEmbebido from '../../components/VideoEmbebido.astro';
 import Imagen from '../../components/Imagen.astro';
+import Proceso from '../../components/Proceso.astro';
+import Disenos from '../../components/Disenos.astro';
+import Cortes from '../../components/Cortes.astro';
 import Galeria from '../../components/Galeria.astro';
 import FichaTecnica from '../../components/FichaTecnica.astro';
 import TarjetaInstagram from '../../components/TarjetaInstagram.astro';
@@ -36,9 +39,9 @@ const { Content } = await render(proyecto);
 const carpeta = carpetaDe(proyecto.filePath);
 const miniatura = datosImagen(data.miniatura).src;
 const vertical = data.formato === 'vertical';
-// En trabajos verticales, la portada del reproductor es el primer still (también vertical)
 // Los videos de Instagram se muestran como portada con botón (sin el reproductor de Instagram)
 const soloInstagram = data.video.length > 0 && data.video.every((u) => urlEmbebida(u)?.plataforma === 'Instagram');
+// En trabajos verticales, la portada del reproductor es el primer still (también vertical)
 const posterVideo = vertical && data.stills.length ? datosImagen(data.stills[0]).src : miniatura;
 const hayOtros = anterior.id !== proyecto.id;
 // Solo se muestra la sección "Sinopsis" si hay texto
@@ -121,6 +124,9 @@ const descripcion = data.sinopsis || `${data.titulo} (${data.anio}) — ${textoC
         <FichaTecnica proyecto={proyecto} />
       </div>
 
+      <Proceso pasos={data.proceso} />
+      <Disenos disenos={data.disenos} carpeta={carpeta} />
+      <Cortes cortes={data.cortes} carpeta={carpeta} proyecto={data.titulo} />
       <Galeria stills={data.stills} carpeta={carpeta} titulo={data.titulo} vertical={vertical} />
 
       {

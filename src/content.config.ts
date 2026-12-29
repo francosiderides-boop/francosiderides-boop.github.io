@@ -49,6 +49,21 @@ const proyectos = defineCollection({
       .array(z.object({ dato: z.string(), valor: z.string() }))
       .nullish()
       .transform((v) => v ?? []),
+    // Explicación del trabajo, punto por punto
+    proceso: z
+      .array(z.object({ titulo: z.string(), texto: z.string() }))
+      .nullish()
+      .transform((v) => v ?? []),
+    // Piezas gráficas del proyecto: imagen y, si está animada, un clip corto sin sonido
+    disenos: z
+      .array(z.object({ titulo: z.string(), texto, imagen: z.string(), video: texto }))
+      .nullish()
+      .transform((v) => v ?? []),
+    // Versiones verticales para redes
+    cortes: z
+      .array(z.object({ titulo: z.string(), texto, imagen: z.string(), video: z.string(), duracion: texto }))
+      .nullish()
+      .transform((v) => v ?? []),
     destacado: z.boolean().default(false),
     // Los borradores se ven en modo local pero no se publican
     publicado: z.boolean().default(true),

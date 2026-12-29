@@ -1,0 +1,39 @@
+---
+import VideoEmbebido from './VideoEmbebido.astro';
+
+interface Props {
+  cortes: { titulo: string; texto: string; video: string; imagen: string; duracion: string }[];
+  carpeta: string;
+  proyecto: string;
+}
+const { cortes, carpeta, proyecto } = Astro.props;
+---
+
+<!-- Versiones verticales del trabajo para Instagram, TikTok, etc. -->
+{
+  cortes.length > 0 && (
+    <section aria-labelledby="titulo-cortes" class="mt-12 md:mt-14 lg:mt-20">
+      <p class="eyebrow mb-3">Formato vertical</p>
+      <h2 id="titulo-cortes" class="mb-8 font-display text-4xl leading-none font-semibold md:text-[46px]">
+        Cortes para redes
+      </h2>
+      <ul class="flex flex-col gap-10 md:flex-row md:flex-wrap md:gap-8 lg:gap-12">
+        {cortes.map((c) => (
+          <li class="w-full md:w-[320px]">
+            <VideoEmbebido
+              url={c.video}
+              titulo={`${proyecto} — ${c.titulo}`}
+              poster={c.imagen}
+              carpeta={carpeta}
+              duracion={c.duracion}
+              vertical
+              prioridad={false}
+            />
+            <h3 class="mt-4 font-display text-[26px] leading-[1.1] font-semibold">{c.titulo}</h3>
+            {c.texto && <p class="mt-1.5 leading-normal text-muted">{c.texto}</p>}
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}

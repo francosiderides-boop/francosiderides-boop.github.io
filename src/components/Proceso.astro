@@ -1,0 +1,26 @@
+---
+interface Props {
+  pasos: { titulo: string; texto: string }[];
+}
+const { pasos } = Astro.props;
+---
+
+<!-- Explicación del trabajo, punto por punto -->
+{
+  pasos.length > 0 && (
+    <section aria-labelledby="titulo-proceso" class="mt-12 md:mt-14 lg:mt-20">
+      <p class="eyebrow mb-3">El trabajo</p>
+      <h2 id="titulo-proceso" class="mb-8 font-display text-4xl leading-none font-semibold md:text-[46px]">
+        En qué consistió la edición
+      </h2>
+      <ul class="grid grid-cols-1 gap-x-8 md:grid-cols-2 lg:grid-cols-3 lg:gap-x-9">
+        {pasos.map((p) => (
+          <li class="border-t border-line py-6">
+            <h3 class="mb-2 font-display text-[26px] leading-[1.1] font-semibold">{p.titulo}</h3>
+            <p class="leading-relaxed text-muted md:text-[17px]">{p.texto}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
