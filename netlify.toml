@@ -8,3 +8,10 @@
 
 [build.environment]
   NODE_VERSION = "24"
+
+# El sitio se mudó a gonzalezfranco.com.ar: la dirección vieja lleva a la misma página de la nueva
+[[redirects]]
+  from = "/*"
+  to = "https://gonzalezfranco.com.ar/:splat"
+  status = 301
+  force = true

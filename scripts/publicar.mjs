@@ -2,7 +2,7 @@
 // Arma el sitio y lo publica en Cloudflare:
 //   npm run publicar
 // 1. Sube a R2 los videos nuevos o cambiados, sin recomprimirlos.
-// 2. Sube el sitio a Cloudflare Pages.
+// 2. Sube el sitio a Cloudflare (la configuración está en wrangler.jsonc).
 // 3. Guarda los cambios en GitHub.
 // Los videos en alta van en la carpeta "portfolio-videos-alta", al lado de esta, con la misma ruta que
 // usa el sitio (ej. proyectos/casa-foa/video.mp4). Los livianos pueden ir en public/.
@@ -17,7 +17,6 @@ const ALTA = path.resolve(RAIZ, '..', 'portfolio-videos-alta');
 const PUBLICO = path.join(RAIZ, 'public');
 const REGISTRO = path.join(RAIZ, '.videos-subidos.json');
 const BUCKET = 'portfolio-videos';
-const PROYECTO = 'gonzalezfranco';
 const MB = 1024 * 1024;
 const correr = (cmd, args) => execFileSync(cmd, args, { cwd: RAIZ, stdio: 'inherit' });
 const wrangler = (args) => correr('npx', ['-y', 'wrangler@4', ...args]);
@@ -60,7 +59,7 @@ for (const [rel, base] of videos) {
 
 console.log('\n2/3 Armando y subiendo el sitio…\n');
 correr('npx', ['astro', 'build']);
-wrangler(['pages', 'deploy', 'dist', '--project-name', PROYECTO, '--branch', 'main', '--commit-dirty=true']);
+wrangler(['deploy']);
 
 console.log('\n3/3 Guardando una copia en GitHub…\n');
 const git = (args) => correr('git', ['-c', 'user.name=Franco Gonzalez', '-c', 'user.email=publicar@localhost', ...args]);

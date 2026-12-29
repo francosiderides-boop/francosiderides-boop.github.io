@@ -1,0 +1,9 @@
+{
+  // Sitio estático en Cloudflare. Lo publica: npm run publicar
+  "name": "gonzalezfranco",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "assets": { "directory": "./dist", "not_found_handling": "404-page" },
+  "routes": [{ "pattern": "gonzalezfranco.com.ar", "custom_domain": true }]
+}

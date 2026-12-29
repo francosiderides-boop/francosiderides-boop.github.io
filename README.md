@@ -102,7 +102,7 @@ Opcional: lo que escribas acá abajo aparece en la página, después de la sinop
 - `carruseles`: piezas gráficas en placas 4:5, con `titulo`, `texto` e `imagenes` (mirá `content/proyectos/oliva-arte-club/index.md`).
 - `cortes`: versiones verticales para redes, con `titulo`, `imagen`, `video` y `duracion`.
 
-Los videos propios van en `public/proyectos/<nombre-del-proyecto>/` y no pueden pesar más de 100 MB cada uno (límite de GitHub).
+Los videos propios van en alta en la carpeta `portfolio-videos-alta`, al lado de esta (ver [Publicar](#7-publicar-el-sitio-en-internet)).
 
 **Reglas importantes:**
 
@@ -223,35 +223,18 @@ Podés correrlo las veces que quieras:
 
 ## 7. Publicar el sitio en internet
 
-Todas estas opciones son **gratis**. Este sitio ya está preparado para **GitHub Pages** (recomendado): se publica solo cada vez que subís cambios y no necesita otra cuenta además de GitHub.
-
-### Opción recomendada: GitHub Pages (gratis) — ya está funcionando
-
-El sitio está publicado en **https://francosiderides-boop.github.io**.
-
-**Para actualizarlo** (después de editar un proyecto, los textos o importar de Behance), abrí la terminal en la carpeta del sitio y escribí:
+El sitio está en **https://gonzalezfranco.com.ar**, alojado gratis en Cloudflare. Para publicar los cambios:
 
 ```bash
 npm run publicar
 ```
 
-Ese comando arma el sitio y lo sube a GitHub. En 1 o 2 minutos los cambios están online.
+Ese comando sube los videos nuevos, publica el sitio y guarda una copia en GitHub. Si pide iniciar sesión, corré antes `npx wrangler login`.
 
-**Para guardar una copia del código en GitHub** (recomendado, así no perdés nada si se rompe la computadora):
-
-1. Instalá [GitHub Desktop](https://desktop.github.com) (gratis) e iniciá sesión con tu cuenta de GitHub.
-2. **File → Add local repository** y elegí la carpeta del sitio (solo la primera vez).
-3. Escribí un resumen del cambio abajo a la izquierda, tocá **Commit to main** y después **Push origin**.
-
-> GitHub Pages gratis exige que el repositorio sea **público**: cualquiera puede ver el código del sitio. Es normal y no expone nada privado (no hay contraseñas en estos archivos).
-
-### Alternativa: Netlify (gratis, permite uso comercial)
-
-1. Creá una cuenta gratis en [netlify.com](https://www.netlify.com) entrando con GitHub.
-2. **Add new site → Import an existing project → GitHub** → elegí el repositorio. La configuración ya está en `netlify.toml`. Tocá **Deploy**.
-3. Cambiá `"url"` en `config/sitio.json` por la dirección que te dé Netlify (ej. `https://francogonzalez.netlify.app`).
-
-> **Sobre Vercel:** su plan gratis (Hobby) es solo para uso personal **no comercial**. Como un portfolio para conseguir clientes puede considerarse comercial, conviene GitHub Pages o Netlify.
+- **Videos en alta:** van en la carpeta `portfolio-videos-alta`, al lado de esta, con la misma ruta que usa el sitio (ej. `proyectos/casa-foa/video.mp4`). Se suben tal cual, sin comprimir. No la borres. Los de más de 300 MB hay que subirlos en partes (así se hizo con Impacto IA).
+- **Espacio:** Cloudflare R2 da 10 GB gratis por mes.
+- **Dominio:** se renueva una vez por año en nic.ar. Vence el 29/12/2027.
+- **Direcciones viejas:** gonzalezfranco.netlify.app y la de GitHub Pages redirigen a la nueva.
 
 ## 8. Conectar tu propio dominio
 
@@ -296,5 +279,5 @@ Para Netlify o Vercel: primero comprá el dominio (por ejemplo en [nic.ar](https
 - Esquema de proyectos: `src/content.config.ts`. Componentes: `src/components/`. Páginas: `src/pages/`.
 - Imágenes de `/content` y `/config/imagenes`: las optimiza `astro:assets` (WebP 480/960/1600). Imágenes de `/public/proyectos` (importadas): ya vienen optimizadas por el importador; `src/lib/imagenes.ts` arma el `srcset` con sus variantes.
 - Importador: `scripts/importar-behance.mjs` y `scripts/behance/`. Respeta `robots.txt`, se identifica como `PortfolioImporter/1.0` y se detiene ante 401/403/429 o captcha. El estado de cada proyecto importado se guarda en `.importado-behance.json`, dentro de su carpeta, para comparar en tres vías y no pisar lo editado a mano.
-- Publicación: `npm run publicar` (`scripts/publicar.mjs`) arma el sitio y lo sube con push forzado a la rama `gh-pages`, que GitHub Pages sirve tal cual (con `.nojekyll`). Alternativa: `netlify.toml`.
+- Publicación: `npm run publicar` (`scripts/publicar.mjs`) sube los videos a R2 (bucket `portfolio-videos`) y el sitio a Cloudflare Workers (`wrangler.jsonc`). `cloudflare/www` redirige www. `netlify.toml` solo redirige la dirección vieja.
 - Comprobado con Lighthouse en modo móvil: 99 de rendimiento y 100 en accesibilidad, buenas prácticas y SEO.
