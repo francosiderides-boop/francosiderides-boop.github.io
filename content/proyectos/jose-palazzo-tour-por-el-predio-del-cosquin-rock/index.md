@@ -7,7 +7,7 @@ slug: "jose-palazzo-tour-por-el-predio-del-cosquin-rock"
 anio: 2026
 categorias:
   - Eventos
-rol: "" # COMPLETAR (ej. Director · Editor)
+rol: Filmación · Edición
 cliente: "" # COMPLETAR
 duracion: "" # COMPLETAR (ej. 3:42 o 14 min)
 destacado: false
