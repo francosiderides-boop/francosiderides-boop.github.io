@@ -1,0 +1,157 @@
+---
+// Comparador crudo / color final. El video trae las dos versiones lado a lado, así van siempre sincronizadas.
+import { sitio } from '../lib/sitio';
+import { urlEmbebida } from '../lib/video';
+const { color } = sitio;
+---
+
+<section aria-labelledby="titulo-color" class="pad-x pt-24 lg:pt-40">
+  <div class="contenedor grid gap-10 md:grid-cols-2 md:items-center md:gap-12 lg:gap-20">
+    <div>
+      <h2 id="titulo-color" class="titulo-seccion">{color.titulo}</h2>
+      <p class="mt-5 max-w-[42ch] leading-relaxed text-muted lg:text-lg">{color.texto}</p>
+      <a href={`/trabajos/${color.proyecto}/`} class="btn-borde mt-8">{color.boton}</a>
+    </div>
+    <div class="comparador relative mx-auto aspect-[4/5] w-full max-w-[560px] overflow-hidden rounded-ui bg-black select-none">
+      <canvas width="960" height="1200" class="absolute inset-0 size-full"></canvas>
+      <video
+        class="invisible absolute size-px"
+        data-src={urlEmbebida(color.video)?.src ?? color.video}
+        data-local={color.video}
+        muted
+        loop
+        playsinline
+        preload="none"
+        aria-hidden="true"
+        tabindex="-1"
+      />
+      <span class="rotulo left-4">Crudo</span>
+      <span class="rotulo right-4">Color final</span>
+      <span aria-hidden="true" class="corte"></span>
+      <input type="range" min="0" max="100" value="50" aria-label="Comparar la toma cruda con el color final" />
+    </div>
+  </div>
+</section>
+
+<style>
+  .comparador {
+    --x: 50%;
+    cursor: ew-resize;
+    touch-action: pan-y;
+  }
+  .rotulo {
+    position: absolute;
+    top: 1rem;
+    color: #fff;
+    font-size: 15px;
+    text-shadow: 0 1px 10px rgb(0 0 0 / 0.7);
+    pointer-events: none;
+  }
+  .corte {
+    position: absolute;
+    inset: 0 auto 0 var(--x);
+    width: 1px;
+    background: #fff;
+    pointer-events: none;
+  }
+  .corte::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 44px;
+    height: 44px;
+    translate: -50% -50%;
+    border-radius: 50%;
+    background: #f3f2ef
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44' fill='none' stroke='%230b0b0c' stroke-width='1.6'%3E%3Cpath d='M18 16l-6 6 6 6M26 16l6 6-6 6'/%3E%3C/svg%3E");
+  }
+  input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .comparador:has(input:focus-visible) {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+</style>
+
+<script>
+  const caja = document.querySelector<HTMLElement>('.comparador');
+  if (caja) {
+    const video = caja.querySelector('video')!;
+    const lienzo = caja.querySelector('canvas')!;
+    const control = caja.querySelector('input')!;
+    const ctx = lienzo.getContext('2d')!;
+    const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let visible = false;
+
+    const dibujar = () => {
+      if (video.readyState < 2) return;
+      const { width: w, height: h } = lienzo;
+      const mitad = video.videoWidth / 2;
+      const alto = video.videoHeight;
+      const p = Number(control.value) / 100;
+      // El video trae el crudo a la izquierda y el final a la derecha
+      ctx.drawImage(video, mitad, 0, mitad, alto, 0, 0, w, h);
+      if (p > 0) ctx.drawImage(video, 0, 0, mitad * p, alto, 0, 0, w * p, h);
+    };
+    const ciclo = () => {
+      dibujar();
+      if (!video.paused) requestAnimationFrame(ciclo);
+    };
+    const reproducir = () => {
+      if (visible && !quieto) video.play().catch(() => {});
+    };
+    const poner = (valor: number) => {
+      control.value = String(valor);
+      caja.style.setProperty('--x', `${control.value}%`);
+      dibujar();
+    };
+    control.step = '0.1';
+    video.addEventListener('play', ciclo);
+    video.addEventListener('loadeddata', dibujar);
+    // Si la copia externa no responde, se usa la del propio sitio
+    video.addEventListener(
+      'error',
+      () => {
+        video.src = video.dataset.local!;
+        video.load();
+        reproducir();
+      },
+      { once: true },
+    );
+    const mover = (e: PointerEvent) => {
+      const r = caja.getBoundingClientRect();
+      poner(((e.clientX - r.left) / r.width) * 100);
+    };
+    caja.addEventListener('pointerdown', mover);
+    caja.addEventListener('pointermove', mover);
+    control.addEventListener('input', () => poner(Number(control.value)));
+    control.addEventListener('keydown', (e) => {
+      const paso = { ArrowLeft: -5, ArrowRight: 5 }[e.key];
+      if (!paso) return;
+      e.preventDefault();
+      poner(Number(control.value) + paso);
+    });
+
+    // El video se descarga recién cuando la sección está por aparecer
+    new IntersectionObserver(
+      ([e]) => {
+        visible = e.isIntersecting;
+        if (visible && !video.src) {
+          video.src = video.dataset.src!;
+          video.preload = 'auto';
+          video.load();
+        }
+        visible ? reproducir() : video.pause();
+      },
+      { rootMargin: '200px' },
+    ).observe(caja);
+  }
+</script>

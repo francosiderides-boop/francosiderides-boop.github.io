@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Imagen from '../components/Imagen.astro';
+import Color from '../components/Color.astro';
 import Reel from '../components/Reel.astro';
 import GrillaProyectos from '../components/GrillaProyectos.astro';
 import { sitio } from '../lib/sitio';
@@ -10,8 +11,8 @@ import { obtenerProyectos, portadaDe } from '../lib/proyectos';
 const { inicio } = sitio;
 const proyectos = await obtenerProyectos();
 const marcados = proyectos.filter((p) => p.data.destacado);
-// El trabajo premiado va aparte, en grande
-const premiado = marcados.find((p) => p.data.premios.length > 0);
+// El trabajo con más premios va aparte, en grande
+const premiado = marcados.filter((p) => p.data.premios.length > 0).sort((a, b) => b.data.premios.length - a.data.premios.length)[0];
 const destacados = (marcados.length ? marcados : proyectos).filter((p) => p !== premiado).slice(0, 6);
 const primerAnio = Math.min(...proyectos.map((p) => p.data.anio));
 
@@ -80,6 +81,8 @@ const nombres = (
       </section>
     )
   }
+
+  <Color />
 
   <!-- NOMBRES: al pasar el mouse un fotograma del trabajo acompaña al cursor -->
   {

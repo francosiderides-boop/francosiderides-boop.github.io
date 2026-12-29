@@ -101,6 +101,13 @@
       }
     ]
   },
+  "color": {
+    "titulo": "Del crudo al color final",
+    "texto": "Deslizá sobre la imagen para comparar la toma como salió de la cámara con la que quedó en el video de Hostería El Durazno.",
+    "boton": "Ver el trabajo",
+    "proyecto": "hosteria-el-durazno",
+    "video": "/color/el-durazno.mp4"
+  },
   "servicios": [
     {
       "titulo": "Dirección",
@@ -168,6 +175,12 @@
           "Dirección de fotografía",
           "Edición, color y entrega"
         ]
+      }
+    ],
+    "otrosPremios": [
+      {
+        "premio": "Mención Especial",
+        "detalle": "“Hierve la sangre ver a Belgrano”, Concurso Literario de Belgrano Campeón. Entre los 10 mejores de 300 participantes."
       }
     ]
   },

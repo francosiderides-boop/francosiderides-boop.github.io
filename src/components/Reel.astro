@@ -37,11 +37,12 @@ const fuente = (v: string) => urlEmbebida(v)?.src ?? v;
 
   <div class="pad-x relative">
     <h1 id="titulo-hero" class="nombre font-display font-light">{sitio.nombre}</h1>
-    <div class="mt-4 mb-6 flex flex-wrap items-end justify-between gap-x-10 gap-y-4 lg:mt-5 lg:mb-8">
+    <div class="mt-4 mb-4 flex flex-wrap items-end justify-between gap-x-10 gap-y-4 lg:mt-5 lg:mb-8">
       <p class="max-w-[34ch] text-lg leading-snug lg:text-xl">
         {sitio.especialidad.split(' / ').join(', ')}. {sitio.ciudad}, Argentina.
       </p>
-      <a data-actual href={clips[0] ? `/trabajos/${clips[0].proyecto}/` : '/trabajos/'} class="actual hidden min-h-12 flex-col justify-end text-right md:flex">
+      <a data-actual href={clips[0] ? `/trabajos/${clips[0].proyecto}/` : '/trabajos/'} class="actual flex min-h-12 w-full flex-col justify-end md:w-auto md:text-right">
+        <span class="ayuda mb-2 text-[13px] text-white/60">J, L para cambiar de trabajo. K para pausar.</span>
         <span data-actual-titulo class="font-display text-lg font-normal">{clips[0]?.titulo}</span>
         <span data-actual-rol class="text-[15px] text-white/75">{clips[0]?.rol}</span>
       </a>
@@ -142,6 +143,20 @@ const fuente = (v: string) => urlEmbebida(v)?.src ?? v;
     background: #fff;
     clip-path: polygon(0 0, 100% 0, 100% 55%, 50% 100%, 0 55%);
   }
+  .ayuda {
+    display: none;
+  }
+  @media (min-width: 1024px) and (hover: hover) {
+    .ayuda {
+      display: block;
+    }
+  }
+  /* En pantallas táctiles la línea de tiempo se recorre arrastrando el dedo */
+  [data-pista] {
+    touch-action: pan-y;
+    -webkit-touch-callout: none;
+    user-select: none;
+  }
   .actual:hover [data-actual-titulo] {
     text-decoration: underline;
     text-underline-offset: 5px;
@@ -237,15 +252,56 @@ const fuente = (v: string) => urlEmbebida(v)?.src ?? v;
     };
     video.addEventListener('play', () => requestAnimationFrame(ciclo));
 
+    const recorrer = (e: PointerEvent) => {
+      const a = clips.find((c) => e.clientX < c.getBoundingClientRect().right) ?? clips[clips.length - 1];
+      const r = a.getBoundingClientRect();
+      const p = Math.min(Math.max((e.clientX - r.left) / r.width, 0), 1);
+      recorriendo = true;
+      video.pause();
+      irA(desde(a) + p * (hasta(a) - desde(a) - 0.05));
+      dibujar();
+    };
+    // Con el dedo: arrastrar recorre el reel, un toque abre el trabajo
+    let inicio: number | null = null;
+    let arrastro = false;
+    pista.addEventListener('pointerdown', (e) => {
+      arrastro = false;
+      if (e.pointerType !== 'mouse') inicio = e.clientX;
+    });
+    addEventListener('pointermove', (e) => {
+      if (inicio === null || (!arrastro && Math.abs(e.clientX - inicio) < 6)) return;
+      arrastro = true;
+      recorrer(e);
+    });
+    const soltar = () => {
+      if (inicio === null) return;
+      inicio = null;
+      recorriendo = false;
+      reproducir();
+    };
+    addEventListener('pointerup', soltar);
+    addEventListener('pointercancel', soltar);
+    pista.addEventListener('click', (e) => {
+      if (arrastro) e.preventDefault();
+      arrastro = false;
+    });
+
+    // Teclas de edición: J y L cambian de trabajo, K pausa
+    addEventListener('keydown', (e) => {
+      if (e.ctrlKey || e.metaKey || e.altKey || scrollY > innerHeight * 0.6) return;
+      if ((e.target as HTMLElement).closest('input, textarea, select')) return;
+      const tecla = e.key.toLowerCase();
+      if (tecla === 'k') boton.click();
+      else if (tecla === 'j' || tecla === 'l') {
+        const i = clips.indexOf(activo!) + (tecla === 'l' ? 1 : -1);
+        irA(desde(clips[(i + clips.length) % clips.length]) + 0.02);
+        dibujar();
+      }
+    });
+
     if (matchMedia('(hover: hover)').matches) {
       pista.addEventListener('pointermove', (e) => {
-        const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[data-desde]');
-        if (!a) return;
-        recorriendo = true;
-        video.pause();
-        const r = a.getBoundingClientRect();
-        irA(desde(a) + ((e.clientX - r.left) / r.width) * (hasta(a) - desde(a) - 0.05));
-        dibujar();
+        if (e.pointerType === 'mouse') recorrer(e);
       });
       pista.addEventListener('pointerleave', () => {
         recorriendo = false;

@@ -11,6 +11,10 @@ publicado: true
 
 sinopsis: Documental ganador del Premio FOPEA 2025 en la categoría de investigación periodística.
 
+premios:
+  - premio: Premio FOPEA 2025
+    certamen: Categoría investigación periodística
+
 video: https://www.youtube.com/watch?v=OkmyJP5uPMw
 
 miniatura: ./miniatura.jpg
@@ -19,9 +23,6 @@ stills: []
 ficha:
   camara: ""
   equipo: ""
-fichaExtra:
-  - dato: Premio
-    valor: FOPEA 2025 — Investigación periodística
 ---
 
 Estuve presente en la filmación de varias instancias del juicio, como en las escenas con periodistas, y participé en la toma de decisiones estéticas y artísticas.

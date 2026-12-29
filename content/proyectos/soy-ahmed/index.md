@@ -47,7 +47,7 @@ fichaExtra:
   - dato: Posproducción de sonido
     valor: Leonardo Ferrero y Facundo Calcagni
   - dato: Producción
-    valor: Giulana Nahir Sartori
+    valor: Giuli Nahir Sartori
   - dato: Productora
     valor: Oscura
 ---

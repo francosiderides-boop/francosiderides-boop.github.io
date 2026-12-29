@@ -6,7 +6,13 @@ import { imagenParaCompartir } from '../lib/imagenes';
 import { obtenerProyectos } from '../lib/proyectos';
 
 const { sobreMi } = sitio;
-const premios = (await obtenerProyectos()).flatMap((p) => p.data.premios.map((x) => ({ ...x, trabajo: p.data.titulo, id: p.id })));
+// Los premios de los trabajos del sitio, más los que no tienen página propia (sobreMi.otrosPremios)
+const premios: { premio: string; detalle: string; href?: string }[] = [
+  ...(await obtenerProyectos()).flatMap((p) =>
+    p.data.premios.map((x) => ({ premio: x.premio, detalle: `${p.data.titulo}, ${x.certamen}`, href: `/trabajos/${p.id}/` })),
+  ),
+  ...sobreMi.otrosPremios,
+];
 ---
 
 <Base
@@ -44,16 +50,17 @@ const premios = (await obtenerProyectos()).flatMap((p) => p.data.premios.map((x)
             <section>
               <h2 class="titulo-seccion mb-6">Premios</h2>
               <ul>
-                {premios.map((x) => (
-                  <li class="border-b border-line">
-                    <a href={`/trabajos/${x.id}/`} class="group grid gap-1 py-4 md:grid-cols-2 md:items-baseline">
-                      <span class="font-display text-xl font-normal group-hover:text-ink lg:text-[28px]">{x.premio}</span>
-                      <span class="text-muted">
-                        {x.trabajo}, {x.certamen}
-                      </span>
-                    </a>
-                  </li>
-                ))}
+                {premios.map((x) => {
+                  const Fila = x.href ? 'a' : 'div';
+                  return (
+                    <li class="border-b border-line">
+                      <Fila href={x.href} class="group grid gap-1 py-4 md:grid-cols-2 md:items-baseline md:gap-8">
+                        <span class="font-display text-xl font-normal group-hover:text-ink lg:text-[28px]">{x.premio}</span>
+                        <span class="text-muted">{x.detalle}</span>
+                      </Fila>
+                    </li>
+                  );
+                })}
               </ul>
             </section>
           )

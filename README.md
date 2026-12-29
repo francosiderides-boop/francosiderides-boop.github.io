@@ -124,6 +124,8 @@ Todo está en **un solo archivo**: `config/sitio.json`. Lo que cambies ahí se a
 | Tu nombre y especialidad | `"nombre"`, `"especialidad"` |
 | Frase y texto de la portada | `"hero"` → `"frase"`, `"disponibilidad"` |
 | Imagen de fondo de la portada | `"hero"` → `"imagen"` (archivo dentro de `config/imagenes/`) |
+| Comparador crudo / color final | `"color"`: textos, trabajo enlazado y video. El video lleva las dos versiones lado a lado (crudo a la izquierda, final a la derecha), en `public/color/` |
+| Premios sin página propia | `"sobreMi"` → `"otrosPremios"`: premio y detalle |
 | Reel de la portada | `"hero"` → `"video"` y `"videoChico"` (versión liviana para teléfono), archivos en `public/reel/`. `"clips"` arma la línea de tiempo: qué trabajo se ve y desde qué segundo hasta cuál. Cada clip usa una tira de fotogramas `public/reel/<nombre-del-proyecto>.jpg` |
 | Nombres grandes de la portada | `"inicio"` → `"nombres"`: texto y carpeta del proyecto al que lleva |
 | **Color de acento** | `"colorAcento"`: vacío = paleta neutra (como está ahora). Para sumar un color, un color en formato `#RRGGBB` (ej. `"#FF5A36"`). El texto de los botones se ajusta solo para que se lea. |

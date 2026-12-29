@@ -131,7 +131,7 @@ const descripcion = data.sinopsis || `${data.titulo} (${data.anio}) — ${textoC
 
       {
         data.premios.length > 0 && (
-          <ul aria-label="Premios" class="mt-10 grid border-y border-line md:grid-cols-3 lg:mt-16">
+          <ul aria-label="Premios" class:list={['mt-10 grid border-y border-line lg:mt-16', data.premios.length > 1 && 'md:grid-cols-3']}>
             {data.premios.map((p) => (
               <li class="premio py-6 lg:py-9">
                 <span class="block font-display text-2xl leading-tight font-normal lg:text-[34px]">{p.premio}</span>

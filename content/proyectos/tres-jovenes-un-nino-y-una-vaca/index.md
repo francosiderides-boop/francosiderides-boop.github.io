@@ -4,16 +4,20 @@
 
 titulo: "Tres jóvenes, un niño y una vaca"
 slug: "tres-jovenes-un-nino-y-una-vaca"
-anio: 2026
+anio: 2022
 categorias:
   - Ficción
-rol: "" # COMPLETAR (ej. Director · Editor)
+rol: "Dirección"
 cliente: "" # COMPLETAR
-duracion: "" # COMPLETAR (ej. 3:42 o 14 min)
+duracion: "15:12"
 destacado: true
 publicado: true
 
-sinopsis: "" # COMPLETAR
+sinopsis: "Comedia negra y sátira. Tres jóvenes y un niño realizan un viaje en auto, pero nunca llegan a destino."
+
+premios:
+  - premio: Mejor Cortometraje Internacional
+    certamen: Festival Internacional Cortos de Vista, Perú 2023
 
 video: "https://www.youtube.com/watch?v=fwZimLORTLE"
 
@@ -23,8 +27,44 @@ cuadros: [./cuadro-2.jpg, ./cuadro-1.jpg, ./cuadro-3.jpg]
 stills: []
 
 ficha:
-  camara: "" # COMPLETAR
-  equipo: "" # COMPLETAR
+  camara: ""
+  equipo: ""
+# Créditos de la descripción del video
+fichaExtra:
+  - dato: Dirección
+    valor: Franco Gonzalez y Oliverio Capitanelli
+  - dato: Asistente de dirección
+    valor: Valentina Wiens
+  - dato: Con
+    valor: Máxima Sayavedra, Ciro Cavo Beltramo, Santiago Vaca Narvaja, Mariana Scándalo, Adrián Azaceta, Evangelina Rossia, Jeremías Levy, María Laura Ferreyra, Dora Spollansky, Juan Ignacio Manzi, Victor Trapote y Cristian Cavo
+  - dato: Doblaje
+    valor: Gustavo Almada, José Alberto Merlo, Silvia Ponce de León, Irene Gonnet y Eugenia Hadandoneau
+  - dato: Producción
+    valor: Giuli Nahir Sartori
+  - dato: Asistentes de producción
+    valor: Belén González y Carmen Cooke
+  - dato: Ayudantes de producción
+    valor: María Paz Santillán y Sofía Ferreyra
+  - dato: Dirección de fotografía
+    valor: Tomás Ferreyra
+  - dato: Asistentes de fotografía
+    valor: Francisco Bazán y Sheila Campbell
+  - dato: Drone
+    valor: Álvaro Brollo
+  - dato: Dirección de arte
+    valor: Alina Gómez Somoza
+  - dato: Asistentes de arte
+    valor: Amaray Molina, Agustín Guzmán, Violeta Tedesco y Belén Barbieri
+  - dato: Dirección de sonido
+    valor: Héctor Leonardo Ferrero
+  - dato: Ayudantes de sonido
+    valor: Facundo Calcagni, Sergio Mauricio Ochoa y Camin Yamil García
+  - dato: Música
+    valor: Micaela Cosiansi, Luca Rapagnani y Agustina Godoy
+  - dato: Diseño gráfico
+    valor: María José González y Bettina Paulucci
+  - dato: Productora
+    valor: Oscura
 
 # Datos de Behance: no los borres, sirven para no duplicar el proyecto al reimportar
 behance:
