@@ -2,7 +2,7 @@
 titulo: "Francisco Benítez: acústico en La Voz"
 slug: francisco-benitez-acustico-en-la-voz
 anio: 2026
-categorias: [Eventos]
+categorias: [Videoclips]
 rol: Dirección · Operador de cámara · Puesta de luces · Edición
 cliente: La Voz del Interior
 duracion: "20:38"

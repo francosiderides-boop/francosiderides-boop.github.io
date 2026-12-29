@@ -2,7 +2,7 @@
 titulo: "Axel: acústico en La Voz"
 slug: axel-acustico-en-la-voz
 anio: 2026
-categorias: [Eventos]
+categorias: [Videoclips]
 rol: Operador de cámara
 cliente: La Voz del Interior
 duracion: "16:48"

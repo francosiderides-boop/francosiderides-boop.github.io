@@ -2,7 +2,7 @@
 titulo: "La Bomba de Tiempo: acústico en La Voz"
 slug: la-bomba-de-tiempo-acustico-en-la-voz
 anio: 2026
-categorias: [Eventos]
+categorias: [Videoclips]
 rol: Dirección · Operador de cámara · Puesta de luces · Edición
 cliente: La Voz del Interior
 duracion: "13:48"

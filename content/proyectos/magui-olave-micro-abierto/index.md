@@ -2,7 +2,7 @@
 titulo: "Magui Olave en Micro Abierto"
 slug: magui-olave-micro-abierto
 anio: 2024
-categorias: [Eventos]
+categorias: [Videoclips]
 rol: Dirección · Operador de cámara · Puesta de luces · Edición
 cliente: La Voz del Interior
 duracion: "19:11"
