@@ -18,6 +18,8 @@ sinopsis: "Comercial para un emprendimiento de paisajismo y biosoluciones."
 video: "https://www.instagram.com/p/DF6E5JMNK6K/"
 
 miniatura: "/proyectos/amazonia-paisajes-y-biosoluciones/portada.webp"
+# Portada de la tarjeta, encuadrada para que no se corte el texto
+cuadros: [./cuadro-1.jpg]
 stills: []
 
 ficha:

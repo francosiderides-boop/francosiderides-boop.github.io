@@ -18,6 +18,8 @@ sinopsis: "" # COMPLETAR
 video: "" # COMPLETAR si hay video en Vimeo o YouTube
 
 miniatura: "/proyectos/incendio-en-la-quebrada-del-condorito/portada.webp"
+# Portada de la tarjeta, encuadrada para que no se corte el texto
+cuadros: [./cuadro-1.jpg]
 stills: []
 
 ficha:
