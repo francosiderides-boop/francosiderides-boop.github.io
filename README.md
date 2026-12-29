@@ -70,7 +70,7 @@ publicado: true                # false = borrador (solo lo ves vos en tu computa
 
 sinopsis: Una o dos frases que cuenten de qué se trata.
 
-video: https://vimeo.com/123456789   # enlace de Vimeo o YouTube
+video: https://vimeo.com/123456789   # enlace de Vimeo, YouTube o LinkedIn (publicación pública)
 
 miniatura: ./miniatura.jpg            # imagen de la tarjeta
 stills:                               # galería (podés poner las que quieras)
@@ -277,7 +277,7 @@ Para Netlify o Vercel: primero comprá el dominio (por ejemplo en [nic.ar](https
 - **El sitio muestra un error en rojo después de editar un proyecto**: el error dice qué archivo y qué dato está mal. Lo más común: una categoría escrita distinto, un año con letras, o una sangría (los espacios del principio) que no coincide.
 - **No aparece una imagen**: revisá que el nombre del archivo en `index.md` sea exactamente igual al archivo (mayúsculas y extensión incluidas: `.jpg` no es lo mismo que `.JPG`).
 - **Un proyecto no aparece en el sitio publicado**: fijate si tiene `publicado: false`.
-- **El video no se reproduce**: tiene que ser un enlace de Vimeo o YouTube. Si en Vimeo es privado, en su configuración permití que se pueda insertar en otros sitios.
+- **El video no se reproduce**: tiene que ser un enlace de Vimeo, YouTube o LinkedIn (el enlace largo de una publicación pública, no el corto `lnkd.in`). Si en Vimeo es privado, en su configuración permití que se pueda insertar en otros sitios.
 
 ---
 

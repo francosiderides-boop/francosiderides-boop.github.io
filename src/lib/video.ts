@@ -1,10 +1,10 @@
 import { sitio } from './sitio';
 
 /**
- * Convierte un enlace de YouTube o Vimeo en la dirección del reproductor embebido.
+ * Convierte un enlace de YouTube, Vimeo, Instagram o LinkedIn en la dirección del reproductor embebido.
  * Usa las versiones que no dejan cookies de seguimiento.
  */
-export function urlEmbebida(url: string): { plataforma: 'YouTube' | 'Vimeo' | 'Instagram' | 'archivo'; src: string } | null {
+export function urlEmbebida(url: string): { plataforma: 'YouTube' | 'Vimeo' | 'Instagram' | 'LinkedIn' | 'archivo'; src: string } | null {
   if (!url) return null;
   // Archivo de video propio guardado en /public. Si sitio.json tiene "videosDesde", se sirve
   // desde esa dirección (GitHub Pages) para no gastar el tráfico del hosting principal.
@@ -34,6 +34,13 @@ export function urlEmbebida(url: string): { plataforma: 'YouTube' | 'Vimeo' | 'I
     const m = u.pathname.match(/^\/(p|reel|tv)\/([\w-]+)/);
     if (!m) return null;
     return { plataforma: 'Instagram', src: `https://www.instagram.com/${m[1]}/${m[2]}/embed/` };
+  }
+
+  if (host === 'linkedin.com' || host.endsWith('.linkedin.com')) {
+    // linkedin.com/posts/...-ugcPost-ID-xxxx o /feed/update/urn:li:ugcPost:ID → reproductor embebido (publicaciones públicas)
+    const m = decodeURIComponent(u.pathname).match(/(ugcPost|activity|share)[-:](\d+)/);
+    if (!m) return null;
+    return { plataforma: 'LinkedIn', src: `https://www.linkedin.com/embed/feed/update/urn:li:${m[1]}:${m[2]}?compact=1` };
   }
 
   if (host.endsWith('vimeo.com')) {
