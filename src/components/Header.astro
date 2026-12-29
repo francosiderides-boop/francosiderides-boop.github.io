@@ -3,34 +3,32 @@ import { sitio, navegacion } from '../lib/sitio';
 import ToggleTema from './ToggleTema.astro';
 import MenuMovil from './MenuMovil.astro';
 
+interface Props {
+  /** Flota transparente sobre la imagen de portada hasta que se desplaza la página */
+  sobreImagen?: boolean;
+}
+const { sobreImagen = false } = Astro.props;
+
 // Marca el enlace de la sección actual (Trabajos también queda activo dentro de un proyecto)
 const ruta = Astro.url.pathname;
 const activo = (href: string) => (href === '/' ? ruta === '/' : ruta.startsWith(href));
+const enlaces = navegacion.filter((n) => n.href !== '/');
 ---
 
-<header
-  class="pad-x sticky top-0 z-30 flex h-16 items-center justify-between border-b border-line bg-glass backdrop-blur-md md:h-[72px] lg:h-20"
->
-  <a
-    href="/"
-    class="flex min-h-12 items-center font-display text-[26px] font-semibold tracking-[.01em] whitespace-nowrap uppercase lg:text-[30px]"
-  >
+<header class:list={['cabecera pad-x top-0 z-30 flex h-16 w-full items-center justify-between lg:h-[72px]', sobreImagen ? 'flota fixed' : 'sticky']}>
+  <a href="/" class="flex min-h-12 items-center font-display text-[17px] font-normal whitespace-nowrap lg:text-lg">
     {sitio.nombre}
   </a>
 
-  <!-- Menú horizontal: tablet y computadora -->
-  <nav aria-label="Principal" class="hidden items-center gap-4 md:flex lg:gap-6 xl:gap-9">
-    <ul class="flex items-center gap-5 lg:gap-6 xl:gap-9">
+  <nav aria-label="Principal" class="hidden items-center gap-8 md:flex">
+    <ul class="flex items-center gap-8">
       {
-        navegacion.map((item) => (
+        enlaces.map((item) => (
           <li>
             <a
               href={item.href}
               aria-current={activo(item.href) ? 'page' : undefined}
-              class:list={[
-                '-mb-0.5 flex min-h-12 items-center border-b-2 px-1 font-semibold whitespace-nowrap transition-colors',
-                activo(item.href) ? 'border-accent text-fg' : 'border-transparent text-muted hover:text-fg',
-              ]}
+              class="enlace flex min-h-12 items-center font-medium whitespace-nowrap"
             >
               {item.etiqueta}
             </a>
@@ -38,11 +36,46 @@ const activo = (href: string) => (href === '/' ? ruta === '/' : ruta.startsWith(
         ))
       }
     </ul>
-    <ToggleTema clase="min-h-12 min-w-12 px-3 text-[15px] whitespace-nowrap xl:px-4" claseTexto="sr-only xl:not-sr-only" />
-    <!-- Botón de contacto fijo en computadora -->
-    <a href="/contacto/" class="btn-primario hidden min-h-12 px-6 whitespace-nowrap lg:inline-flex">Contactame</a>
+    <ToggleTema clase="tema min-h-12 min-w-12 border-0" claseTexto="sr-only" />
   </nav>
 
-  <!-- Menú hamburguesa: teléfono -->
   <MenuMovil activo={navegacion.map((n) => activo(n.href))} />
 </header>
+
+<style>
+  .cabecera {
+    background: var(--glass);
+    backdrop-filter: blur(14px);
+    transition:
+      background-color 0.35s ease,
+      color 0.35s ease;
+    view-transition-name: cabecera;
+  }
+  .flota:not([data-fija]) {
+    background: transparent;
+    backdrop-filter: none;
+    color: #f3f2ef;
+  }
+  .flota:not([data-fija]) :global(.tema),
+  .flota:not([data-fija]) :global([data-abrir-menu]) {
+    color: #f3f2ef;
+    border-color: rgb(243 242 239 / 0.4);
+  }
+  .enlace {
+    background: linear-gradient(var(--accent), var(--accent)) no-repeat 0 calc(50% + 14px) / 0 2px;
+    transition: background-size 0.3s ease;
+  }
+  .enlace:hover,
+  .enlace[aria-current] {
+    background-size: 100% 2px;
+  }
+</style>
+
+<script>
+  const flota = document.querySelector<HTMLElement>('.flota');
+  if (flota) {
+    const revisar = () => flota.toggleAttribute('data-fija', scrollY > innerHeight - 90);
+    addEventListener('scroll', revisar, { passive: true });
+    revisar();
+  }
+</script>

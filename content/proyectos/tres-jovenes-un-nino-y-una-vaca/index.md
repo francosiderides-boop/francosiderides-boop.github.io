@@ -18,6 +18,8 @@ sinopsis: "" # COMPLETAR
 video: "https://www.youtube.com/watch?v=fwZimLORTLE"
 
 miniatura: "/proyectos/tres-jovenes-un-nino-y-una-vaca/portada.webp"
+# Fotogramas limpios (sin texto). El primero es la portada de la tarjeta.
+cuadros: [./cuadro-2.jpg, ./cuadro-1.jpg, ./cuadro-3.jpg]
 stills: []
 
 ficha:

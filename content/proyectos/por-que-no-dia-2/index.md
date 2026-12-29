@@ -6,7 +6,7 @@ categorias: [Eventos]
 rol: Edición
 cliente: ""
 duracion: "1:00"
-destacado: false
+destacado: true
 publicado: true
 
 sinopsis: Aftermovie del segundo día de la fiesta ¿Por qué no?, presentada por DPM y Deep Love.
@@ -15,6 +15,8 @@ video: /proyectos/por-que-no-dia-2/video.mp4
 formato: vertical
 
 miniatura: ./miniatura.jpg
+# Fotogramas limpios (sin texto). El primero es la portada de la tarjeta.
+cuadros: [./cuadro-1.jpg, ./cuadro-2.jpg, ./cuadro-3.jpg]
 stills:
   - src: ./still-1.jpg
     alt: Vista aérea del agua y la selva con el título ¿Por qué no?

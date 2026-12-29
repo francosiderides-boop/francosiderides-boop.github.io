@@ -21,6 +21,8 @@ sinopsis: "Edición de coproducción entre McDonald's y La Voz del Interior. Se
 video: "https://www.youtube.com/watch?v=L7iHfODm7vo"
 
 miniatura: "/proyectos/edicion-de-produccion-para-mcdonald-s/portada.webp"
+# Fotogramas limpios (sin texto). El primero es la portada de la tarjeta.
+cuadros: [./cuadro-2.jpg, ./cuadro-1.jpg, ./cuadro-3.jpg]
 stills: []
 
 ficha:

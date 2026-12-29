@@ -18,6 +18,8 @@ sinopsis: "Filmación y edición de una coproducción de PedidosYa con La Voz de
 video: "https://www.youtube.com/watch?v=eJbliO1tHak"
 
 miniatura: "/proyectos/produccion-para-pedidosya/portada.webp"
+# Fotogramas limpios (sin texto). El primero es la portada de la tarjeta.
+cuadros: [./cuadro-3.jpg, ./cuadro-2.jpg, ./cuadro-1.jpg]
 stills: []
 
 ficha:

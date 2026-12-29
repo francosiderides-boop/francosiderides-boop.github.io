@@ -1,72 +1,125 @@
 ---
 import Imagen from './Imagen.astro';
-import { type Proyecto, textoCategorias, claveCategoria } from '../lib/proyectos';
-import { carpetaDe, datosImagen } from '../lib/imagenes';
+import { type Proyecto, claveCategoria, portadaDe } from '../lib/proyectos';
+import { carpetaDe, prepararImagen } from '../lib/imagenes';
 
 interface Props {
   proyecto: Proyecto;
   prioridad?: boolean;
   /** Nivel del título (h2 en Trabajos, h3 en la portada) */
   nivel?: 'h2' | 'h3';
+  /** Tarjeta grande de la portada */
+  grande?: boolean;
+  clase?: string;
 }
 
-const { proyecto, prioridad = false, nivel = 'h3' } = Astro.props;
+const { proyecto, prioridad = false, nivel = 'h3', grande = false, clase = '' } = Astro.props;
 const { data } = proyecto;
-const miniatura = datosImagen(data.miniatura);
+const carpeta = carpetaDe(proyecto.filePath);
+// El resto de los fotogramas se descarga recién al pasar el mouse
+const otros = (await Promise.all(data.cuadros.slice(1).map((c) => prepararImagen(c, carpeta, [960])))).filter((i) => !!i);
 const Titulo = nivel;
 ---
 
 <article
-  class="tarjeta group relative"
+  class:list={['tarjeta group relative', clase]}
   data-categorias={data.categorias.map(claveCategoria).join(' ') || 'sin-categoria'}
   data-anio={data.anio}
 >
-  <div class="relative aspect-video overflow-hidden rounded-ui bg-bg2">
+  <div
+    class:list={['cuadro relative overflow-hidden rounded-ui bg-bg2', 'aspect-video']}
+    data-cuadros={otros.length ? otros.map((i) => i!.srcset.split(' ')[0] || i!.src).join('|') : undefined}
+    data-vt={proyecto.id}
+  >
     <Imagen
-      src={miniatura.src}
-      carpeta={carpetaDe(proyecto.filePath)}
+      src={portadaDe(proyecto)}
+      carpeta={carpeta}
       alt=""
-      sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
-      clase="size-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+      sizes={grande ? '(min-width: 768px) 50vw, 100vw' : '(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw'}
+      clase="absolute inset-0 size-full object-cover"
       prioridad={prioridad}
     />
     {
       !data.publicado && (
-        <span class="absolute top-3 left-3 rounded-ui bg-[#c23] px-2.5 py-1 text-sm font-bold text-white">BORRADOR</span>
+        <span class="absolute top-3 left-3 z-10 rounded-ui bg-[#c23] px-2.5 py-1 text-sm font-medium text-white">BORRADOR</span>
       )
     }
-    <!-- Vista previa animada: solo en computadora con mouse; es un extra, no oculta información -->
-    <div
-      aria-hidden="true"
-      class="vista-previa absolute inset-0 hidden flex-col justify-between bg-[rgba(8,8,9,.55)] p-3.5 text-[#ECEFF1] opacity-0 transition-opacity duration-300"
-    >
-      <span class="text-sm font-medium tracking-[.08em]">▶ VER PROYECTO</span>
-      <div class="h-[3px] bg-white/20"><div class="barra h-[3px] w-0 bg-accent"></div></div>
-    </div>
+    <span aria-hidden="true" class="cabezal"></span>
   </div>
-  <div class="mt-3.5 flex items-baseline justify-between gap-3">
-    <Titulo class="font-display text-[26px] leading-[1.1] font-semibold">
+  <div class="mt-3.5 flex items-baseline justify-between gap-4">
+    <Titulo class:list={['font-display leading-[1.15] font-normal', grande ? 'text-xl lg:text-[26px]' : 'text-lg lg:text-xl']}>
       <!-- El enlace cubre toda la tarjeta (zona táctil grande) -->
       <a href={`/trabajos/${proyecto.id}/`} class="after:absolute after:inset-0 after:rounded-ui">{data.titulo}</a>
     </Titulo>
-    <span class="shrink-0 text-[15px] font-medium text-muted">{data.anio}</span>
+    <span class="shrink-0 text-[15px] text-muted tabular-nums">{data.anio}</span>
   </div>
-  <p class="mt-1.5 text-[15px] font-medium tracking-[.06em] text-ink uppercase">{textoCategorias(proyecto)}</p>
-  {data.rol && <p class="mt-1 text-[15px] text-muted">{data.rol}</p>}
+  <p class="mt-1.5 flex flex-wrap gap-x-4 text-[15px] text-muted">
+    <span>{data.categorias.join(', ') || 'Sin categoría'}</span>
+    {data.rol && <span>{data.rol}</span>}
+  </p>
 </article>
 
 <style>
-  @media (hover: hover) and (min-width: 1024px) {
-    .vista-previa {
-      display: flex;
-    }
-    .tarjeta:hover .vista-previa,
-    .tarjeta:focus-within .vista-previa {
-      opacity: 1;
-    }
-    .tarjeta:hover .barra {
-      width: 100%;
-      transition: width 6s linear;
-    }
+  .cabezal {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 1px;
+    background: #f3f2ef;
+    opacity: 0;
+    transition: opacity 0.2s;
+    transform: translateX(var(--x, 0));
+  }
+  .tarjeta:hover .cuadro[data-listo] .cabezal {
+    opacity: 1;
+  }
+  .cuadro :global(img) {
+    transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .tarjeta:hover .cuadro:not([data-cuadros]) :global(img) {
+    transform: scale(1.04);
   }
 </style>
+
+<script>
+  // Al mover el mouse sobre la tarjeta se recorren los fotogramas del video, como en la línea de tiempo
+  if (matchMedia('(hover: hover)').matches) {
+    document.querySelectorAll<HTMLElement>('.tarjeta').forEach((tarjeta) => {
+      const cuadro = tarjeta.querySelector<HTMLElement>('.cuadro[data-cuadros]');
+      if (!cuadro) return;
+      let imagenes: HTMLImageElement[] = [];
+      tarjeta.addEventListener('pointerenter', () => {
+        if (imagenes.length) return;
+        const base = cuadro.querySelector('img')!;
+        imagenes = [base];
+        cuadro.dataset.cuadros!.split('|').forEach((src) => {
+          const img = new Image();
+          img.alt = '';
+          img.className = base.className;
+          img.style.visibility = 'hidden';
+          img.src = src;
+          base.parentElement!.insertBefore(img, cuadro.querySelector('.cabezal'));
+          imagenes.push(img);
+        });
+        cuadro.dataset.listo = '';
+      });
+      const mostrar = (n: number) =>
+        imagenes.forEach((img, i) => i > 0 && (img.style.visibility = i === n && img.complete ? 'visible' : 'hidden'));
+      tarjeta.addEventListener('pointermove', (e) => {
+        const r = cuadro.getBoundingClientRect();
+        const x = Math.min(Math.max(e.clientX - r.left, 0), r.width - 1);
+        cuadro.style.setProperty('--x', `${x}px`);
+        mostrar(Math.floor((x / r.width) * imagenes.length));
+      });
+      tarjeta.addEventListener('pointerleave', () => mostrar(0));
+    });
+  }
+  // La imagen de la tarjeta elegida se transforma en el video de la página del proyecto
+  addEventListener('pageswap', (e) => {
+    const evento = e as Event & { viewTransition?: unknown; activation?: { entry?: { url?: string } } };
+    const id = evento.activation?.entry?.url?.match(/\/trabajos\/([^/]+)\//)?.[1];
+    const el = id && document.querySelector<HTMLElement>(`[data-vt="${CSS.escape(id)}"]`);
+    if (evento.viewTransition && el) el.style.viewTransitionName = 'plano';
+  });
+</script>

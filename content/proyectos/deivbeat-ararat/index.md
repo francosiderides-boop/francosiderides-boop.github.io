@@ -14,6 +14,8 @@ sinopsis: Videoclip de "Ararat" de DEIVBEAT, en el que participé como asistente
 video: https://www.youtube.com/watch?v=ZZnRdzPpkuo
 
 miniatura: ./miniatura.jpg
+# Fotogramas limpios (sin texto). El primero es la portada de la tarjeta.
+cuadros: [./cuadro-2.jpg, ./cuadro-1.jpg, ./cuadro-3.jpg]
 stills: []
 
 ficha:

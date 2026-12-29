@@ -14,6 +14,8 @@ sinopsis: "Recorrido completo de Lionel Messi por el Mundial 2026, desde el debu
 video: https://www.youtube.com/watch?v=lWYq76IQm6s
 
 miniatura: ./miniatura.jpg
+# Fotogramas limpios (sin texto). El primero es la portada de la tarjeta.
+cuadros: [./cuadro-1.jpg, ./cuadro-2.jpg]
 stills: []
 
 ficha:

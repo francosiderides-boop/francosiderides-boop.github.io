@@ -73,6 +73,11 @@ sinopsis: Una o dos frases que cuenten de qué se trata.
 video: https://vimeo.com/123456789   # enlace de Vimeo, YouTube o LinkedIn (publicación pública)
 
 miniatura: ./miniatura.jpg            # imagen de la tarjeta
+cuadros: [./cuadro-1.jpg, ./cuadro-2.jpg]  # opcional: fotogramas sin texto; el primero es la portada de la tarjeta
+afiche: ./afiche.png                  # opcional: afiche vertical, se ve en la página del trabajo
+premios:                              # opcional
+  - premio: Mejor Director
+    certamen: Nombre del festival 2026
 stills:                               # galería (podés poner las que quieras)
   - src: ./still-1.jpg
     alt: Descripción corta de lo que se ve en la imagen
@@ -119,8 +124,9 @@ Todo está en **un solo archivo**: `config/sitio.json`. Lo que cambies ahí se a
 | Tu nombre y especialidad | `"nombre"`, `"especialidad"` |
 | Frase y texto de la portada | `"hero"` → `"frase"`, `"disponibilidad"` |
 | Imagen de fondo de la portada | `"hero"` → `"imagen"` (archivo dentro de `config/imagenes/`) |
-| Video de fondo (opcional) | `"hero"` → `"video"`: un `.mp4` corto, sin sonido, guardado en `public/` (ej. `"/reel.mp4"`) |
-| **Color de acento** | `"colorAcento"`: un color en formato `#RRGGBB` (ej. `"#FF5A36"`). El texto de los botones se ajusta solo para que se lea. |
+| Reel de la portada | `"hero"` → `"video"` y `"videoChico"` (versión liviana para teléfono), archivos en `public/reel/`. `"clips"` arma la línea de tiempo: qué trabajo se ve y desde qué segundo hasta cuál. Cada clip usa una tira de fotogramas `public/reel/<nombre-del-proyecto>.jpg` |
+| Nombres grandes de la portada | `"inicio"` → `"nombres"`: texto y carpeta del proyecto al que lleva |
+| **Color de acento** | `"colorAcento"`: vacío = paleta neutra (como está ahora). Para sumar un color, un color en formato `#RRGGBB` (ej. `"#FF5A36"`). El texto de los botones se ajusta solo para que se lea. |
 | Bordes redondeados | `"radioBordes"`: `0` = rectos, `4` = apenas redondeados, `12` = bien redondeados |
 | Tema al entrar | `"temaPorDefecto"`: `"oscuro"`, `"claro"` o `"sistema"` (usa el de la computadora del visitante) |
 | WhatsApp | `"contacto"` → `"whatsapp"`: el número con código de país, **solo números** (Argentina: `549` + código de área + número, ej. `5493511234567`) |

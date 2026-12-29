@@ -6,20 +6,100 @@
   "especialidad": "Director / Filmmaker / Editor de video",
   "ciudad": "Córdoba",
   "descripcion": "Franco Gonzalez, director, filmmaker y editor de video en Córdoba. Videoclips, publicidad, documental y ficción con mirada de cine.",
-  "colorAcento": "#3FD0C0",
-  "radioBordes": 4,
+  "colorAcento": "",
+  "radioBordes": 2,
   "temaPorDefecto": "oscuro",
   "hero": {
     "disponibilidad": "Disponible para proyectos 2026",
     "frase": "Videoclips, publicidad y documental con mirada de cine. Desde Córdoba.",
     "etiquetaReel": "",
-    "imagen": "imagenes/hero.jpg",
-    "video": ""
+    "imagen": "imagenes/reel.jpg",
+    "video": "/reel/reel.mp4",
+    "videoChico": "/reel/reel-chico.mp4",
+    "clips": [
+      {
+        "proyecto": "la-ia-y-el-cine",
+        "desde": 0.0,
+        "hasta": 2.56
+      },
+      {
+        "proyecto": "hosteria-el-durazno",
+        "desde": 2.56,
+        "hasta": 6.36
+      },
+      {
+        "proyecto": "por-que-no-dia-2",
+        "desde": 6.36,
+        "hasta": 9.44
+      },
+      {
+        "proyecto": "impacto-ia",
+        "desde": 9.44,
+        "hasta": 12.8
+      },
+      {
+        "proyecto": "casa-foa",
+        "desde": 12.8,
+        "hasta": 15.04
+      },
+      {
+        "proyecto": "edicion-de-produccion-para-mcdonald-s",
+        "desde": 15.04,
+        "hasta": 18.08
+      }
+    ]
   },
   "inicio": {
     "tituloDestacados": "Trabajos destacados",
     "ctaTitulo": "¿Tenés un proyecto en mente? Hablemos.",
-    "ctaTexto": "Contame la idea, el plazo y el presupuesto aproximado. Respondo en menos de 24 horas."
+    "ctaTexto": "Contame la idea, el plazo y el presupuesto aproximado. Respondo en menos de 24 horas.",
+    "tituloNombres": "Pasaron por mi cámara y mi línea de tiempo",
+    "nombres": [
+      {
+        "texto": "Axel",
+        "proyecto": "axel-acustico-en-la-voz"
+      },
+      {
+        "texto": "Guillermo Francella",
+        "proyecto": "entrevista-a-guillermo-francella"
+      },
+      {
+        "texto": "La Bomba de Tiempo",
+        "proyecto": "la-bomba-de-tiempo-acustico-en-la-voz"
+      },
+      {
+        "texto": "Cosquín Rock",
+        "proyecto": "destino-cosquin-rock-2026"
+      },
+      {
+        "texto": "Magui Olave",
+        "proyecto": "magui-olave-micro-abierto"
+      },
+      {
+        "texto": "McDonald's",
+        "proyecto": "edicion-de-produccion-para-mcdonald-s"
+      },
+      {
+        "texto": "Hipnótica",
+        "proyecto": "hipnotica-acustico-en-la-voz"
+      },
+      {
+        "texto": "José Palazzo",
+        "proyecto": "jose-palazzo-tour-por-el-predio-del-cosquin-rock"
+      },
+      {
+        "texto": "PedidosYa",
+        "proyecto": "produccion-para-pedidosya"
+      },
+      {
+        "texto": "Casa FOA",
+        "proyecto": "casa-foa"
+      },
+      {
+        "texto": "Festival de Jesús María",
+        "proyecto": "festival-jesus-maria-2025"
+      }
+    ]
   },
   "servicios": [
     {

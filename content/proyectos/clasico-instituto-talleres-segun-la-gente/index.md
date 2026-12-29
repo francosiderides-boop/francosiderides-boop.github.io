@@ -14,6 +14,8 @@ sinopsis: "El antes, el durante y el después del clásico entre Instituto y Tal
 video: https://www.youtube.com/watch?v=tmtiGqB02Yk
 
 miniatura: ./miniatura.jpg
+# Fotogramas limpios (sin texto). El primero es la portada de la tarjeta.
+cuadros: [./cuadro-1.jpg, ./cuadro-2.jpg, ./cuadro-3.jpg]
 stills: []
 
 ficha:

@@ -19,6 +19,8 @@ sinopsis: "Filmación y edición para video colaborativo entre Casa FOA y La Voz
 video: "/proyectos/casa-foa/video.mp4"
 
 miniatura: "/proyectos/casa-foa/portada.webp"
+# Fotogramas limpios (sin texto). El primero es la portada de la tarjeta.
+cuadros: [./cuadro-1.jpg, ./cuadro-2.jpg, ./cuadro-3.jpg]
 stills:
   - src: ./still-1.jpg
     alt: La conductora da la bienvenida en la entrada de Casa FOA

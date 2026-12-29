@@ -6,11 +6,24 @@ interface Props {
   proyectos: Proyecto[];
   nivel?: 'h2' | 'h3';
   id?: string;
+  /** Portada: dos columnas */
+  montaje?: boolean;
 }
-const { proyectos, nivel, id } = Astro.props;
+const { proyectos, nivel, id, montaje = false } = Astro.props;
 ---
 
-<!-- 1 columna en teléfono, 2 en tablet, 3 en computadora -->
-<div id={id} class="grid grid-cols-1 gap-7 md:grid-cols-2 md:gap-8 lg:grid-cols-3 lg:gap-9">
-  {proyectos.map((p, i) => <TarjetaProyecto proyecto={p} nivel={nivel} prioridad={i === 0} />)}
-</div>
+{
+  montaje ? (
+    <div id={id} class="grid grid-cols-1 gap-x-4 gap-y-12 md:grid-cols-2 lg:gap-x-5 lg:gap-y-16">
+      {proyectos.map((p) => (
+        <TarjetaProyecto proyecto={p} nivel={nivel} grande />
+      ))}
+    </div>
+  ) : (
+    <div id={id} class="grid grid-cols-1 gap-x-4 gap-y-10 md:grid-cols-2 lg:grid-cols-3 lg:gap-x-5 lg:gap-y-12">
+      {proyectos.map((p, i) => (
+        <TarjetaProyecto proyecto={p} nivel={nivel} prioridad={i === 0} />
+      ))}
+    </div>
+  )
+}

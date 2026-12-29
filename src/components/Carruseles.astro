@@ -13,15 +13,14 @@ const { carruseles, carpeta } = Astro.props;
 {
   carruseles.length > 0 && (
     <section aria-labelledby="titulo-carruseles" class="mt-12 md:mt-14 lg:mt-20">
-      <p class="eyebrow mb-3">Diseño para redes</p>
-      <h2 id="titulo-carruseles" class="mb-8 font-display text-4xl leading-none font-semibold md:text-[46px]">
+      <h2 id="titulo-carruseles" class="mb-8 titulo-seccion">
         Realización de piezas gráficas
       </h2>
       {carruseles.map((c) => (
         <div class="carrusel mb-12 last:mb-0">
           <div class="mb-5 flex items-end justify-between gap-6">
             <div>
-              <h3 class="font-display text-[26px] leading-[1.1] font-semibold">{c.titulo}</h3>
+              <h3 class="font-display text-xl leading-[1.15] font-normal">{c.titulo}</h3>
               {c.texto && <p class="mt-1.5 max-w-[640px] leading-normal text-muted">{c.texto}</p>}
             </div>
             <div class="hidden shrink-0 gap-3 md:flex">

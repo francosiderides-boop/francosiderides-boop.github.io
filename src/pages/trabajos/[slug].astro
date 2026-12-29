@@ -11,7 +11,7 @@ import Galeria from '../../components/Galeria.astro';
 import FichaTecnica from '../../components/FichaTecnica.astro';
 import TarjetaInstagram from '../../components/TarjetaInstagram.astro';
 import { urlEmbebida } from '../../lib/video';
-import { obtenerProyectos, textoCategorias, type Proyecto } from '../../lib/proyectos';
+import { obtenerProyectos, textoCategorias, portadaDe, type Proyecto } from '../../lib/proyectos';
 import { carpetaDe, datosImagen, imagenParaCompartir } from '../../lib/imagenes';
 
 // Genera una página por cada archivo de /content/proyectos
@@ -43,10 +43,12 @@ const vertical = data.formato === 'vertical';
 // Los videos de Instagram se muestran como portada con botón (sin el reproductor de Instagram)
 const soloInstagram = data.video.length > 0 && data.video.every((u) => urlEmbebida(u)?.plataforma === 'Instagram');
 // En trabajos verticales, la portada del reproductor es el primer still (también vertical)
-const posterVideo = vertical && data.stills.length ? datosImagen(data.stills[0]).src : miniatura;
+const posterVideo = vertical && data.stills.length ? datosImagen(data.stills[0]).src : portadaDe(proyecto);
 const hayOtros = anterior.id !== proyecto.id;
 // Solo se muestra la sección "Sinopsis" si hay texto
-const hayTexto = !!data.sinopsis || proyecto.body?.trim();
+const hayTexto = !!data.sinopsis || !!data.afiche || proyecto.body?.trim();
+const fotogramas = data.stills.length || vertical ? [] : data.cuadros;
+const roles = data.rol.split(' · ').filter(Boolean);
 const descripcion = data.sinopsis || `${data.titulo} (${data.anio}) — ${textoCategorias(proyecto)}.`;
 ---
 
@@ -57,20 +59,13 @@ const descripcion = data.sinopsis || `${data.titulo} (${data.anio}) — ${textoC
   tipo="video.other"
   noIndexar={!data.publicado}
 >
-  <article class="pad-x pt-8 pb-[72px] md:pt-14 md:pb-24 lg:pt-[72px] lg:pb-[140px]">
-    <div class="contenedor">
-      <a href="/trabajos/" class="inline-flex min-h-12 items-center font-semibold text-muted hover:text-fg">← Trabajos</a>
-      {
-        !data.publicado && (
-          <p class="my-3 rounded-ui border border-[#c23] p-4 text-[15px]">
-            <strong>Borrador:</strong> esta página solo se ve en tu computadora. Para publicarla, cambiá
-            <code>publicado: false</code> por <code>publicado: true</code> en su archivo.
-          </p>
-        )
-      }
-      <p class="eyebrow my-3">{textoCategorias(proyecto)} · {data.anio}</p>
-      <h1 class="mb-7 font-display text-5xl leading-[.98] font-semibold md:text-[72px] lg:text-[104px]">{data.titulo}</h1>
-
+  <article class="pt-4 lg:pt-6">
+    <!-- SALA: el video sobre negro, con la luz del propio trabajo alrededor -->
+    <div class="sala relative overflow-hidden bg-black py-4 lg:py-8">
+      <div aria-hidden="true" class="halo absolute inset-0">
+        <Imagen src={portadaDe(proyecto)} carpeta={carpeta} alt="" sizes="480px" clase="size-full object-cover" />
+      </div>
+      <div class:list={['pad-x relative mx-auto', data.video.length > 1 || soloInstagram ? 'max-w-[1360px]' : !vertical && 'pantalla']} data-plano>
       {
         soloInstagram ? (
           <TarjetaInstagram urls={data.video} titulo={data.titulo} poster={miniatura} carpeta={carpeta} />
@@ -79,7 +74,7 @@ const descripcion = data.sinopsis || `${data.titulo} (${data.anio}) — ${textoC
           <ol class="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-3 lg:gap-8">
             {data.video.map((url, i) => (
               <li>
-                <p class="eyebrow mb-3 text-center">Parte {i + 1}</p>
+                <p class="mb-3 text-center text-[#f3f2ef]/75">Parte {i + 1}</p>
                 <VideoEmbebido
                   url={url}
                   titulo={`${data.titulo} — parte ${i + 1}`}
@@ -112,18 +107,68 @@ const descripcion = data.sinopsis || `${data.titulo} (${data.anio}) — ${textoC
         )
       }
 
-      <div class:list={['mt-12 grid grid-cols-1 gap-12 md:mt-14 lg:mt-20 lg:gap-20', hayTexto && 'lg:grid-cols-2']}>
+      </div>
+    </div>
+
+    <div class="pad-x">
+    <div class="contenedor">
+      {
+        !data.publicado && (
+          <p class="mt-6 rounded-ui border border-[#c23] p-4 text-[15px]">
+            <strong>Borrador:</strong> esta página solo se ve en tu computadora. Para publicarla, cambiá
+            <code>publicado: false</code> por <code>publicado: true</code> en su archivo.
+          </p>
+        )
+      }
+      <header class="pt-10 lg:pt-16">
+        <h1 class="titulo-pagina max-w-[18ch]">{data.titulo}</h1>
+        <p class="mt-5 flex flex-wrap gap-x-6 gap-y-1 text-lg lg:mt-7 lg:text-xl">
+          <span>{textoCategorias(proyecto)}</span>
+          <span class="text-muted">{data.anio}</span>
+          {roles.length > 0 && <span class="text-muted">{roles.join(', ')}</span>}
+        </p>
+      </header>
+
+      {
+        data.premios.length > 0 && (
+          <ul aria-label="Premios" class="mt-10 grid border-y border-line md:grid-cols-3 lg:mt-16">
+            {data.premios.map((p) => (
+              <li class="premio py-6 lg:py-9">
+                <span class="block font-display text-2xl leading-tight font-normal lg:text-[34px]">{p.premio}</span>
+                <span class="mt-2 block text-muted">{p.certamen}</span>
+              </li>
+            ))}
+          </ul>
+        )
+      }
+
+      <div class:list={['mt-12 grid grid-cols-1 gap-12 lg:mt-20 lg:gap-20', hayTexto && 'lg:grid-cols-2']}>
         {hayTexto && (
         <section aria-labelledby="titulo-sinopsis">
-          <h2 id="titulo-sinopsis" class="mb-4 font-display text-[32px] font-semibold">Sinopsis</h2>
-          {data.sinopsis && <p class="max-w-[560px] leading-relaxed text-muted md:text-[17px] lg:text-lg">{data.sinopsis}</p>}
+          <h2 id="titulo-sinopsis" class="sr-only">Sinopsis</h2>
+          {data.sinopsis && <p class="max-w-[34ch] text-xl leading-snug font-light text-pretty lg:text-[28px]">{data.sinopsis}</p>}
           <div class="texto-largo mt-4 max-w-[560px] leading-relaxed text-muted md:text-[17px] lg:text-lg">
             <Content />
           </div>
+          {data.afiche && (
+            <Imagen src={data.afiche} carpeta={carpeta} alt={`Afiche de ${data.titulo}`} sizes="300px" clase="mt-10 h-auto w-[240px] rounded-ui lg:w-[300px]" />
+          )}
         </section>
         )}
         <FichaTecnica proyecto={proyecto} />
       </div>
+
+      {
+        fotogramas.length > 1 && (
+          <ul aria-label="Fotogramas" class="mt-14 grid gap-4 md:grid-cols-3 lg:mt-24 lg:gap-5">
+            {fotogramas.map((f, i) => (
+              <li class="abrir aspect-video overflow-hidden rounded-ui bg-bg2">
+                <Imagen src={f} carpeta={carpeta} alt={`Fotograma ${i + 1} de ${data.titulo}`} sizes="(min-width: 768px) 33vw, 100vw" clase="size-full object-cover" />
+              </li>
+            ))}
+          </ul>
+        )
+      }
 
       <Proceso pasos={data.proceso} />
       <Disenos disenos={data.disenos} carpeta={carpeta} />
@@ -131,30 +176,60 @@ const descripcion = data.sinopsis || `${data.titulo} (${data.anio}) — ${textoC
       <Cortes cortes={data.cortes} carpeta={carpeta} proyecto={data.titulo} />
       <Galeria stills={data.stills} carpeta={carpeta} titulo={data.titulo} vertical={vertical} />
 
-      {
-        hayOtros && (
-          <nav aria-label="Otros proyectos" class="mt-12 grid grid-cols-1 gap-8 border-t border-line pt-7 md:mt-14 lg:mt-20 lg:grid-cols-[1fr_2fr]">
-            <a href={`/trabajos/${anterior.id}/`} rel="prev" class="group order-2 block lg:order-1">
-              <span class="mb-3 block text-[15px] font-medium tracking-[.08em] text-muted uppercase">← Anterior</span>
-              <span class="font-display text-[32px] leading-none font-semibold group-hover:text-accent">{anterior.data.titulo}</span>
-            </a>
-            <a href={`/trabajos/${siguiente.id}/`} rel="next" class="group order-1 block lg:order-2">
-              <span class="mb-3 block text-[15px] font-medium tracking-[.08em] text-muted uppercase lg:text-right">Siguiente proyecto</span>
-              <span class="flex items-center justify-between gap-4 lg:justify-end lg:gap-6">
-                <span class="font-display text-4xl leading-none font-semibold group-hover:text-accent md:text-[46px] lg:text-[64px]">
-                  {siguiente.data.titulo}
-                </span>
-                <span aria-hidden="true" class="flex size-14 shrink-0 items-center justify-center rounded-full bg-accent text-2xl text-onaccent">→</span>
-              </span>
-            </a>
-          </nav>
-        )
-      }
     </div>
+    </div>
+
+    {
+      hayOtros && (
+        <nav aria-label="Otros proyectos" class="mt-20 lg:mt-36">
+          <a href={`/trabajos/${siguiente.id}/`} rel="next" class="siguiente pad-x group block border-t border-line py-12 lg:py-20">
+            <span class="contenedor grid gap-6 md:grid-cols-2 md:items-center md:gap-12 lg:gap-20">
+              <span>
+                <span class="mb-3 block text-muted lg:text-lg">Siguiente trabajo</span>
+                <span class="titulo-seccion block max-w-[20ch] decoration-1 underline-offset-8 group-hover:underline">{siguiente.data.titulo}</span>
+              </span>
+              <span class="block aspect-video overflow-hidden rounded-ui bg-bg2">
+                <Imagen src={portadaDe(siguiente)} carpeta={carpetaDe(siguiente.filePath)} alt="" sizes="(min-width: 768px) 50vw, 100vw" clase="size-full object-cover" />
+              </span>
+            </span>
+          </a>
+          <div class="pad-x flex flex-wrap justify-between gap-4 py-6">
+            <a href={`/trabajos/${anterior.id}/`} rel="prev" class="inline-flex min-h-12 items-center font-medium underline-offset-4 hover:underline">
+              Anterior: {anterior.data.titulo}
+            </a>
+            <a href="/trabajos/" class="inline-flex min-h-12 items-center font-medium underline-offset-4 hover:underline">
+              Todos los trabajos
+            </a>
+          </div>
+        </nav>
+      )
+    }
   </article>
 </Base>
 
 <style>
+  /* La pantalla nunca es más alta que la ventana */
+  .pantalla {
+    max-width: calc((100svh - 150px) * 16 / 9);
+  }
+  [data-plano] {
+    view-transition-name: plano;
+  }
+  .halo {
+    opacity: 0.3;
+    filter: blur(80px) saturate(0.6);
+    transform: scale(1.25);
+  }
+  .premio + .premio {
+    border-top: 1px solid var(--line);
+  }
+  @media (min-width: 768px) {
+    .premio + .premio {
+      border-top: 0;
+      border-left: 1px solid var(--line);
+      padding-left: 2rem;
+    }
+  }
   .texto-largo :global(p + p) {
     margin-top: 1em;
   }

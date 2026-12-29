@@ -14,23 +14,23 @@ const accion = formspreeId ? `https://formspree.io/f/${formspreeId}` : '';
     class="flex flex-col gap-5"
   >
     <div class="flex flex-col gap-2">
-      <label for="f-nombre" class="font-semibold">Nombre</label>
+      <label for="f-nombre" class="font-medium">Nombre</label>
       <input id="f-nombre" name="nombre" type="text" required autocomplete="name" class="campo h-[52px]" aria-describedby="e-nombre" />
       <p id="e-nombre" class="error hidden text-[15px] text-error">Escribí tu nombre.</p>
     </div>
     <div class="flex flex-col gap-2">
-      <label for="f-email" class="font-semibold">Email</label>
+      <label for="f-email" class="font-medium">Email</label>
       <input id="f-email" name="email" type="email" required autocomplete="email" inputmode="email" class="campo h-[52px]" aria-describedby="e-email" />
       <p id="e-email" class="error hidden text-[15px] text-error">Escribí un email válido (ej. nombre@correo.com).</p>
     </div>
     <fieldset class="flex flex-col gap-2">
-      <legend class="mb-2 font-semibold">Tipo de proyecto</legend>
+      <legend class="mb-2 font-medium">Tipo de proyecto</legend>
       <div class="flex flex-wrap gap-2">
         {
           tiposDeProyecto.map((t, i) => (
             <label class="tipo relative">
               <input type="radio" name="tipo" value={t} checked={i === 0} class="peer sr-only" />
-              <span class="flex min-h-12 cursor-pointer items-center rounded-ui border border-line px-[18px] font-semibold transition-colors peer-checked:border-accent peer-checked:bg-accent peer-checked:text-onaccent peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent">
+              <span class="flex min-h-12 cursor-pointer items-center rounded-ui border border-line px-[18px] font-medium transition-colors peer-checked:border-accent peer-checked:bg-accent peer-checked:text-onaccent peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent">
                 {t}
               </span>
             </label>
@@ -39,7 +39,7 @@ const accion = formspreeId ? `https://formspree.io/f/${formspreeId}` : '';
       </div>
     </fieldset>
     <div class="flex flex-col gap-2">
-      <label for="f-mensaje" class="font-semibold">Mensaje</label>
+      <label for="f-mensaje" class="font-medium">Mensaje</label>
       <textarea id="f-mensaje" name="mensaje" required rows="5" minlength="10" class="campo resize-y py-4 leading-normal" aria-describedby="e-mensaje"></textarea>
       <p id="e-mensaje" class="error hidden text-[15px] text-error">Contame un poco más (mínimo 10 caracteres).</p>
     </div>
@@ -50,7 +50,7 @@ const accion = formspreeId ? `https://formspree.io/f/${formspreeId}` : '';
   </form>
 
   <div data-gracias hidden tabindex="-1" class="rounded-ui border border-accent bg-bg2 p-8">
-    <p class="mb-2 font-display text-[32px] font-semibold">¡Gracias, <span data-nombre></span>!</p>
+    <p class="mb-2 font-display text-[32px] font-normal">¡Gracias, <span data-nombre></span>!</p>
     <p class="text-muted">Recibí tu mensaje y te respondo en menos de 24 horas.</p>
   </div>
 </div>

@@ -1,0 +1,273 @@
+---
+import Imagen from './Imagen.astro';
+import { sitio } from '../lib/sitio';
+import { urlEmbebida } from '../lib/video';
+import { obtenerProyectos } from '../lib/proyectos';
+
+const { hero } = sitio;
+const proyectos = await obtenerProyectos();
+// Solo clips de trabajos publicados
+const clips = hero.clips.flatMap((c) => {
+  const p = proyectos.find((x) => x.id === c.proyecto);
+  return p ? [{ ...c, titulo: p.data.titulo, rol: p.data.rol }] : [];
+});
+const fuente = (v: string) => urlEmbebida(v)?.src ?? v;
+---
+
+<section aria-labelledby="titulo-hero" class="reel relative flex h-svh min-h-[560px] flex-col justify-end overflow-hidden bg-black text-[#f3f2ef]">
+  <Imagen src={hero.imagen} carpeta="/config" alt="" sizes="100vw" clase="absolute inset-0 size-full object-cover" prioridad />
+  {
+    hero.video && (
+      <video
+        class="absolute inset-0 size-full object-cover opacity-0 transition-opacity duration-500"
+        data-src={fuente(hero.video)}
+        data-local={hero.video}
+        data-src-chico={fuente(hero.videoChico)}
+        data-local-chico={hero.videoChico}
+        muted
+        loop
+        playsinline
+        preload="none"
+        aria-hidden="true"
+        tabindex="-1"
+      />
+    )
+  }
+  <div aria-hidden="true" class="absolute inset-0 bg-[linear-gradient(180deg,rgb(0_0_0/.5)_0%,transparent_22%,transparent_45%,rgb(0_0_0/.82)_100%)]"></div>
+
+  <div class="pad-x relative">
+    <h1 id="titulo-hero" class="nombre font-display font-light">{sitio.nombre}</h1>
+    <div class="mt-4 mb-6 flex flex-wrap items-end justify-between gap-x-10 gap-y-4 lg:mt-5 lg:mb-8">
+      <p class="max-w-[34ch] text-lg leading-snug lg:text-xl">
+        {sitio.especialidad.split(' / ').join(', ')}. {sitio.ciudad}, Argentina.
+      </p>
+      <a data-actual href={clips[0] ? `/trabajos/${clips[0].proyecto}/` : '/trabajos/'} class="actual hidden min-h-12 flex-col justify-end text-right md:flex">
+        <span data-actual-titulo class="font-display text-lg font-normal">{clips[0]?.titulo}</span>
+        <span data-actual-rol class="text-[15px] text-white/75">{clips[0]?.rol}</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Línea de tiempo: cada clip es un trabajo. Pasar el mouse la recorre; hacer clic abre el trabajo. -->
+  <div class="linea relative flex items-stretch bg-black/70 backdrop-blur-sm">
+    <button type="button" data-pausa aria-pressed="false" class="flex w-14 shrink-0 items-center justify-center lg:w-[72px]" aria-label="Pausar el reel">
+      <svg aria-hidden="true" class="ico-pausa" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M3 2h3.5v12H3zM9.5 2H13v12H9.5z"></path></svg>
+      <svg aria-hidden="true" class="ico-play" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M3.5 1.5v13l10-6.5z"></path></svg>
+    </button>
+    <ol data-pista class="relative flex min-w-0 flex-1 gap-0.5" aria-label="Trabajos que aparecen en el reel">
+      {
+        clips.map((c) => (
+          <li class="clip min-w-0" style={`flex:${c.hasta - c.desde} 1 0`}>
+            <a
+              href={`/trabajos/${c.proyecto}/`}
+              data-desde={c.desde}
+              data-hasta={c.hasta}
+              data-titulo={c.titulo}
+              data-rol={c.rol}
+              class="block h-full"
+            >
+              <span class="nombre-clip">{c.titulo}</span>
+              <span aria-hidden="true" class="tira" style={`background-image:url(/reel/${c.proyecto}.jpg)`}></span>
+            </a>
+          </li>
+        ))
+      }
+      <li role="presentation" aria-hidden="true" data-cabezal class="cabezal"></li>
+    </ol>
+  </div>
+</section>
+
+<style>
+    .nombre {
+    font-size: clamp(3rem, 6vw, 7rem);
+    line-height: 1;
+    letter-spacing: -0.035em;
+    margin-left: -0.04em;
+  }
+  .linea {
+    height: 78px;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .clip a {
+    display: flex;
+    flex-direction: column;
+    color: rgb(243 242 239 / 0.7);
+    transition: color 0.25s;
+  }
+  .nombre-clip {
+    height: 24px;
+    padding: 0 8px;
+    font-size: 13px;
+    line-height: 24px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .clip a:hover,
+  .clip a:focus-visible,
+  .clip a[data-activo] {
+    color: #fff;
+  }
+  .tira {
+    flex: 1;
+    background-size: auto 100%;
+    background-repeat: repeat-x;
+    filter: brightness(0.5) saturate(0.5);
+    transition: filter 0.25s;
+  }
+  .clip a:hover .tira,
+  .clip a:focus-visible .tira,
+  .clip a[data-activo] .tira {
+    filter: none;
+  }
+  .clip a:focus-visible {
+    outline-offset: -3px;
+    outline-color: #fff;
+  }
+  .cabezal {
+    position: absolute;
+    inset: -8px auto 0 0;
+    width: 1px;
+    background: #fff;
+    pointer-events: none;
+    will-change: transform;
+  }
+  .cabezal::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -5px;
+    width: 12px;
+    height: 12px;
+    background: #fff;
+    clip-path: polygon(0 0, 100% 0, 100% 55%, 50% 100%, 0 55%);
+  }
+  .actual:hover [data-actual-titulo] {
+    text-decoration: underline;
+    text-underline-offset: 5px;
+    text-decoration-thickness: 1px;
+  }
+  [data-pausa][aria-pressed='false'] .ico-play,
+  [data-pausa][aria-pressed='true'] .ico-pausa {
+    display: none;
+  }
+  @media (max-width: 767px) {
+    .nombre {
+      font-size: 13vw;
+    }
+    .linea {
+      height: 62px;
+    }
+    .nombre-clip {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  const seccion = document.querySelector<HTMLElement>('.reel');
+  const video = seccion?.querySelector('video');
+  if (seccion && video) {
+    const pista = seccion.querySelector<HTMLElement>('[data-pista]')!;
+    const cabezal = seccion.querySelector<HTMLElement>('[data-cabezal]')!;
+    const boton = seccion.querySelector<HTMLButtonElement>('[data-pausa]')!;
+    const actual = seccion.querySelector<HTMLAnchorElement>('[data-actual]')!;
+    const clips = [...pista.querySelectorAll<HTMLAnchorElement>('a[data-desde]')];
+    const desde = (a: HTMLElement) => Number(a.dataset.desde);
+    const hasta = (a: HTMLElement) => Number(a.dataset.hasta);
+
+    let pausadoPorUsuario = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let activo: HTMLAnchorElement | undefined;
+    let recorriendo = false;
+    let pendiente: number | null = null;
+
+    const chico = innerWidth < 768;
+    video.muted = true;
+    video.src = (chico ? video.dataset.srcChico : video.dataset.src)!;
+    // Si la copia externa no responde, se usa la del propio sitio
+    video.addEventListener(
+      'error',
+      () => {
+        video.src = (chico ? video.dataset.localChico : video.dataset.local)!;
+        reproducir();
+      },
+      { once: true },
+    );
+    video.addEventListener('loadeddata', () => video.classList.remove('opacity-0'));
+
+    const marcarBoton = () => {
+      boton.setAttribute('aria-pressed', String(pausadoPorUsuario));
+      boton.setAttribute('aria-label', pausadoPorUsuario ? 'Reproducir el reel' : 'Pausar el reel');
+    };
+    const reproducir = () => {
+      if (!pausadoPorUsuario && !recorriendo) video.play().catch(() => {});
+    };
+    const irA = (t: number) => {
+      // Se espera a que termine el salto anterior para que recorrer sea fluido
+      if (video.seeking) pendiente = t;
+      else video.currentTime = t;
+    };
+    video.addEventListener('seeked', () => {
+      if (pendiente !== null) {
+        video.currentTime = pendiente;
+        pendiente = null;
+      }
+      dibujar();
+    });
+
+    const dibujar = () => {
+      const t = pendiente ?? video.currentTime;
+      const a = clips.find((c) => t < hasta(c) - 0.001) ?? clips[clips.length - 1];
+      if (!a) return;
+      const li = a.parentElement!;
+      const x = li.offsetLeft + Math.min(Math.max((t - desde(a)) / (hasta(a) - desde(a)), 0), 1) * li.offsetWidth;
+      cabezal.style.transform = `translateX(${x}px)`;
+      if (a !== activo) {
+        activo?.removeAttribute('data-activo');
+        a.setAttribute('data-activo', '');
+        activo = a;
+        actual.href = a.href;
+        actual.querySelector('[data-actual-titulo]')!.textContent = a.dataset.titulo!;
+        actual.querySelector('[data-actual-rol]')!.textContent = a.dataset.rol!;
+      }
+    };
+    const ciclo = () => {
+      dibujar();
+      if (!video.paused) requestAnimationFrame(ciclo);
+    };
+    video.addEventListener('play', () => requestAnimationFrame(ciclo));
+
+    if (matchMedia('(hover: hover)').matches) {
+      pista.addEventListener('pointermove', (e) => {
+        const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[data-desde]');
+        if (!a) return;
+        recorriendo = true;
+        video.pause();
+        const r = a.getBoundingClientRect();
+        irA(desde(a) + ((e.clientX - r.left) / r.width) * (hasta(a) - desde(a) - 0.05));
+        dibujar();
+      });
+      pista.addEventListener('pointerleave', () => {
+        recorriendo = false;
+        reproducir();
+      });
+    }
+    clips.forEach((a) =>
+      a.addEventListener('focus', () => {
+        if (a.matches(':focus-visible')) irA(desde(a) + 0.05);
+      }),
+    );
+    boton.addEventListener('click', () => {
+      pausadoPorUsuario = !pausadoPorUsuario;
+      marcarBoton();
+      pausadoPorUsuario ? video.pause() : reproducir();
+    });
+    addEventListener('resize', dibujar);
+    // Fuera de la pantalla no se reproduce
+    new IntersectionObserver(([e]) => (e.isIntersecting ? reproducir() : video.pause()), { threshold: 0.05 }).observe(seccion);
+
+    if (pausadoPorUsuario) video.preload = 'metadata';
+    marcarBoton();
+    dibujar();
+  }
+</script>

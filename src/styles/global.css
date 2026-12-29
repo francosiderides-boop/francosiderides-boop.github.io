@@ -1,5 +1,19 @@
 @import 'tailwindcss';
 
+/* Una sola familia, fina en los títulos y normal en el texto */
+@font-face {
+  font-family: 'Hanken Grotesk';
+  src: url('../assets/fonts/hanken-variable.woff2') format('woff2');
+  font-weight: 200 700;
+  font-display: swap;
+}
+
+/* Al cambiar de página, la imagen del trabajo se transforma en su video */
+@view-transition {
+  navigation: auto;
+}
+
+
 /* Modo oscuro manual: se activa con data-theme="dark" en <html> */
 @custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
 
@@ -8,18 +22,19 @@
   /config/sitio.json como estilo en línea sobre <html>.
 */
 :root {
-  --accent: #3fd0c0;
-  --onaccent: #111111;
-  --r: 4px;
+  /* Sin colorAcento en sitio.json, el acento es el mismo tono del texto (paleta neutra) */
+  --accent: var(--fg);
+  --onaccent: var(--bg);
+  --r: 2px;
 
   /* Tema claro */
-  --bg: #eef0f1;
-  --bg2: #dee2e4;
-  --fg: #101315;
-  --muted: #50585d;
+  --bg: #f1f0ee;
+  --bg2: #e2e1de;
+  --fg: #121212;
+  --muted: #565553;
   --line: rgba(16, 19, 21, 0.18);
-  --glass: rgba(238, 240, 241, 0.85);
-  --ink: color-mix(in oklch, var(--accent) 50%, black);
+  --glass: rgba(241, 240, 238, 0.88);
+  --ink: var(--fg);
   --error: #b3261e;
   --thumb-a: oklch(0.84 0.035 var(--h, 235));
   --thumb-b: oklch(0.875 0.035 var(--h, 235));
@@ -27,12 +42,12 @@
 }
 
 [data-theme='dark'] {
-  --bg: #0a0c0e;
-  --bg2: #13171a;
-  --fg: #eceff1;
-  --muted: #9aa3a9;
-  --line: rgba(236, 239, 241, 0.16);
-  --glass: rgba(10, 12, 14, 0.82);
+  --bg: #0b0b0c;
+  --bg2: #161618;
+  --fg: #f3f2ef;
+  --muted: #a3a19d;
+  --line: rgba(243, 242, 239, 0.15);
+  --glass: rgba(11, 11, 12, 0.82);
   --ink: var(--accent);
   --error: #ff8a80;
   --thumb-a: oklch(0.22 0.035 var(--h, 235));
@@ -52,8 +67,8 @@
   --color-ink: var(--ink);
   --color-error: var(--error);
   --radius-ui: var(--r);
-  --font-display: var(--font-barlow), 'Arial Narrow', sans-serif;
-  --font-sans: var(--font-hanken), system-ui, sans-serif;
+  --font-display: 'Hanken Grotesk', system-ui, sans-serif;
+  --font-sans: 'Hanken Grotesk', system-ui, sans-serif;
 }
 
 @layer base {
@@ -84,22 +99,40 @@
 }
 
 @layer components {
+  /* Títulos */
+  .font-display {
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+  .titulo-pagina {
+    @apply font-display font-light;
+    font-size: clamp(2.4rem, 5vw, 5.5rem);
+    line-height: 1.04;
+    letter-spacing: -0.03em;
+    overflow-wrap: break-word;
+  }
+  .titulo-seccion {
+    @apply font-display font-light;
+    font-size: clamp(1.75rem, 2.8vw, 3rem);
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+  }
   /* Etiqueta pequeña en mayúsculas ("SELECCIÓN", "PORTFOLIO"...) */
   .eyebrow {
-    @apply text-[15px] font-medium tracking-[.08em] uppercase text-ink;
+    @apply text-[15px] font-medium text-muted;
   }
   .contenedor {
-    @apply mx-auto w-full max-w-[1360px];
+    @apply mx-auto w-full max-w-[1440px];
   }
   .pad-x {
-    @apply px-5 md:px-10 lg:px-20;
+    @apply px-5 md:px-8 lg:px-10;
   }
   .btn-primario,
   .btn-borde {
-    @apply inline-flex min-h-[52px] items-center justify-center gap-2 rounded-ui px-7 text-base font-semibold transition duration-200;
+    @apply inline-flex min-h-[52px] items-center justify-center gap-2 rounded-ui px-7 text-base font-medium transition duration-200;
   }
   .btn-primario {
-    @apply bg-accent text-onaccent hover:brightness-110;
+    @apply bg-fg text-bg hover:opacity-80;
   }
   .btn-borde {
     @apply border border-line text-fg hover:border-fg;
@@ -119,7 +152,42 @@
   }
 }
 
+/* Las imágenes grandes se abren como un plano al entrar en pantalla (si el navegador lo permite) */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .abrir {
+      animation: abrir linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+    .deriva {
+      animation: deriva linear both;
+      animation-timeline: view();
+    }
+  }
+}
+@keyframes abrir {
+  from {
+    clip-path: inset(22% 0 22% 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes deriva {
+  from {
+    transform: scale(1.14) translateY(-3%);
+  }
+  to {
+    transform: scale(1.02) translateY(2%);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+
   *,
   *::before,
   *::after {

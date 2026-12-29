@@ -10,7 +10,7 @@ categorias:
 rol: "" # COMPLETAR (ej. Director · Editor)
 cliente: "" # COMPLETAR
 duracion: "1:07"
-destacado: false
+destacado: true
 publicado: true
 
 sinopsis: "" # COMPLETAR
@@ -18,6 +18,8 @@ sinopsis: "" # COMPLETAR
 video: "/proyectos/hosteria-el-durazno/video.mp4"
 
 miniatura: "/proyectos/hosteria-el-durazno/portada.webp"
+# Fotogramas limpios (sin texto). El primero es la portada de la tarjeta.
+cuadros: [./cuadro-1.jpg, ./cuadro-2.jpg, ./cuadro-3.jpg]
 stills:
   - src: ./still-1.jpg
     alt: Un mozo sirve bebidas en el bar de la hostería

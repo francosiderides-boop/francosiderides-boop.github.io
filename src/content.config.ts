@@ -38,6 +38,15 @@ const proyectos = defineCollection({
     formato: z.enum(['horizontal', 'vertical']).default('horizontal'),
     duracion: texto,
     miniatura: imagen,
+    // Fotogramas sin texto: el primero es la portada de la tarjeta; todos se recorren al pasar el mouse
+    cuadros: z.array(z.string()).nullish().transform((v) => v ?? []),
+    // Afiche oficial (vertical)
+    afiche: texto,
+    // Premios y selecciones en festivales
+    premios: z
+      .array(z.object({ premio: z.string(), certamen: texto }))
+      .nullish()
+      .transform((v) => v ?? []),
     stills: z.array(imagen).nullish().transform((v) => v ?? []),
     ficha: z
       .object({ camara: texto, equipo: texto })

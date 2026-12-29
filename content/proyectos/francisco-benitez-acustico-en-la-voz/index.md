@@ -14,6 +14,8 @@ sinopsis: "Acústico y charla con el cantante cordobés Francisco Benítez en La
 video: https://www.youtube.com/watch?v=OWhM0RHpT3o
 
 miniatura: ./miniatura.jpg
+# Fotogramas limpios (sin texto). El primero es la portada de la tarjeta.
+cuadros: [./cuadro-1.jpg, ./cuadro-2.jpg, ./cuadro-3.jpg]
 stills: []
 
 ficha:

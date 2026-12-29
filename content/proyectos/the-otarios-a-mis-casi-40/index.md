@@ -14,6 +14,8 @@ sinopsis: Edición del videoclip "A mis casi cuarenta" de The Otarios, estrenado
 video: https://www.youtube.com/watch?v=ql0nD59RrmQ
 
 miniatura: ./miniatura.jpg
+# Fotogramas limpios (sin texto). El primero es la portada de la tarjeta.
+cuadros: [./cuadro-2.jpg, ./cuadro-1.jpg, ./cuadro-3.jpg]
 stills: []
 
 ficha:

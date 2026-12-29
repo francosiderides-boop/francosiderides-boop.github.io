@@ -14,6 +14,8 @@ sinopsis: "Set en vivo del DJ Fausto Disanti en Jangadero Bar, como cierre de la
 video: https://www.youtube.com/watch?v=ZjSnRKLSW3U
 
 miniatura: ./miniatura.jpg
+# Fotogramas limpios (sin texto). El primero es la portada de la tarjeta.
+cuadros: [./cuadro-2.jpg, ./cuadro-1.jpg, ./cuadro-3.jpg]
 stills: []
 
 ficha:

@@ -14,6 +14,8 @@ sinopsis: "Sesión en vivo de La Bomba de Tiempo, el combo de improvisación per
 video: https://www.youtube.com/watch?v=t798xcT81Ww
 
 miniatura: ./miniatura.jpg
+# Fotogramas limpios (sin texto). El primero es la portada de la tarjeta.
+cuadros: [./cuadro-3.jpg, ./cuadro-2.jpg, ./cuadro-1.jpg]
 stills: []
 
 ficha:

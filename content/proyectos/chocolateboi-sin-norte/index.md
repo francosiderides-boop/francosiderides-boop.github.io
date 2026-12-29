@@ -14,6 +14,8 @@ sinopsis: Videoclip de "Sin norte" de CHOCOLATEBOI, en el que participé como as
 video: https://www.youtube.com/watch?v=FFfhVrBRgLk
 
 miniatura: ./miniatura.jpg
+# Fotogramas limpios (sin texto). El primero es la portada de la tarjeta.
+cuadros: [./cuadro-3.jpg, ./cuadro-1.jpg, ./cuadro-2.jpg]
 stills: []
 
 ficha:

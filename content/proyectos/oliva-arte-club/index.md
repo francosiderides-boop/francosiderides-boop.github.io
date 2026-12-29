@@ -15,6 +15,8 @@ video: /proyectos/oliva-arte-club/mitos-y-verdades.mp4
 formato: vertical
 
 miniatura: ./miniatura.jpg
+# Fotogramas limpios (sin texto). El primero es la portada de la tarjeta.
+cuadros: [./cuadro-1.jpg, ./cuadro-2.jpg, ./cuadro-3.jpg]
 stills:
   - src: ./still-1.jpg
     alt: Portada del reel con el título Mitos y Verdades del Aceite de Oliva sobre un cuenco con aceitunas

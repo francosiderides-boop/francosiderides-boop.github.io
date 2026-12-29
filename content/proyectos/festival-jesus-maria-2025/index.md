@@ -14,6 +14,8 @@ sinopsis: "Cómo vive el público la 59ª edición del Festival de Doma y Folklo
 video: https://www.youtube.com/watch?v=XXWrRN9I3d0
 
 miniatura: ./miniatura.jpg
+# Fotogramas limpios (sin texto). El primero es la portada de la tarjeta.
+cuadros: [./cuadro-3.jpg, ./cuadro-2.jpg, ./cuadro-1.jpg]
 stills: []
 
 ficha:

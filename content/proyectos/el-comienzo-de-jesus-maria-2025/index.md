@@ -14,6 +14,8 @@ sinopsis: "Recorrido por los alrededores del festival en el comienzo de su 59ª 
 video: https://www.youtube.com/watch?v=OPDg5wo8D6A
 
 miniatura: ./miniatura.jpg
+# Fotogramas limpios (sin texto). El primero es la portada de la tarjeta.
+cuadros: [./cuadro-3.jpg, ./cuadro-1.jpg, ./cuadro-2.jpg]
 stills: []
 
 ficha:

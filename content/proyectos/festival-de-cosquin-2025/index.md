@@ -14,6 +14,8 @@ sinopsis: "Recorrido por las calles y las peñas de Cosquín durante la 65ª edi
 video: https://www.youtube.com/watch?v=dDd4y28tLNQ
 
 miniatura: ./miniatura.jpg
+# Fotogramas limpios (sin texto). El primero es la portada de la tarjeta.
+cuadros: [./cuadro-2.jpg, ./cuadro-1.jpg, ./cuadro-3.jpg]
 stills: []
 
 ficha:

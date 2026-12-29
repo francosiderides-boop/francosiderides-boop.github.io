@@ -13,6 +13,8 @@ const usadas = new Set(proyectos.flatMap((p) => p.data.categorias));
 const categorias = sitio.categorias.filter((c) => usadas.has(c));
 // Categorías escritas en los proyectos que no están en sitio.json (también se muestran)
 const extra = [...usadas].filter((c) => !sitio.categorias.includes(c));
+const cuentas = Object.fromEntries([...usadas].map((c) => [c, proyectos.filter((p) => p.data.categorias.includes(c)).length]));
+cuentas['Todos'] = proyectos.length;
 if (proyectos.some((p) => p.data.categorias.length === 0)) extra.push('Sin categoría');
 ---
 
@@ -22,12 +24,11 @@ if (proyectos.some((p) => p.data.categorias.length === 0)) extra.push('Sin categ
 >
   <div class="pad-x pt-8 pb-[72px] md:pt-14 md:pb-24 lg:pt-[72px] lg:pb-[140px]">
     <div class="contenedor">
-      <p class="eyebrow mb-3">Portfolio</p>
-      <h1 class="mb-7 font-display text-5xl leading-[.98] font-semibold md:text-[72px] lg:text-[104px]">Trabajos</h1>
+      <h1 class="titulo-pagina mb-10 lg:mb-14">Trabajos</h1>
       {
         proyectos.length > 0 ? (
           <>
-            <FiltrosCategorias categorias={[...categorias, ...extra]} grilla="grilla-trabajos" />
+            <FiltrosCategorias cuentas={cuentas} categorias={[...categorias, ...extra]} grilla="grilla-trabajos" />
             <GrillaProyectos proyectos={proyectos} nivel="h2" id="grilla-trabajos" />
           </>
         ) : (

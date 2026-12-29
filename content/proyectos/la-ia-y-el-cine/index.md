@@ -18,6 +18,8 @@ sinopsis: "" # COMPLETAR
 video: "/proyectos/la-ia-y-el-cine/video.mp4"
 
 miniatura: "/proyectos/la-ia-y-el-cine/portada.webp"
+# Fotogramas limpios (sin texto). El primero es la portada de la tarjeta.
+cuadros: [./cuadro-1.jpg, ./cuadro-2.jpg]
 stills:
   - src: ./still-1.jpg
     alt: El presentador habla a cámara en un escritorio con lámpara

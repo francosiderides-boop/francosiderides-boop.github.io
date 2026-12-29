@@ -13,6 +13,8 @@ sinopsis: Entrevista de José Heinz a Mauro Cercos, gerente general de YPF Digit
 
 video: /proyectos/impacto-ia/video.mp4
 miniatura: ./miniatura.jpg
+# Fotogramas limpios (sin texto). El primero es la portada de la tarjeta.
+cuadros: [./cuadro-1.jpg, ./cuadro-2.jpg, ./cuadro-3.jpg]
 stills: []
 
 ficha:

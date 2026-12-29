@@ -1,27 +1,33 @@
 ---
-import { sitio, enlaceEmail } from '../lib/sitio';
+import { sitio, enlaceEmail, enlaceWhatsApp } from '../lib/sitio';
 const anio = new Date().getFullYear();
+// Cierre como los créditos finales de una película
+const creditos = [
+  { rol: 'Email', texto: sitio.contacto.email, href: enlaceEmail() },
+  { rol: 'WhatsApp', texto: sitio.contacto.whatsappVisible, href: enlaceWhatsApp() },
+  ...sitio.redes.map((r) => ({ rol: r.nombre, texto: r.usuario, href: r.url })),
+];
 ---
 
-<footer class="pad-x border-t border-line pt-8 pb-28 text-muted lg:pb-10">
-  <div class="contenedor flex flex-col gap-6 md:flex-row md:flex-wrap md:items-center md:justify-between">
-    <p>© {anio} {sitio.nombre} — {sitio.especialidad}</p>
-    <ul class="flex flex-wrap gap-x-5 gap-y-1" aria-label="Redes sociales">
-      {
-        sitio.redes.map((red) => (
-          <li>
-            <a href={red.url} target="_blank" rel="noopener me" class="inline-flex min-h-12 items-center hover:text-fg">
-              {red.nombre}
+<footer class="pad-x border-t border-line pt-14 pb-28 lg:pt-20 lg:pb-12">
+  <dl class="mx-auto grid max-w-[720px] grid-cols-[auto_auto] justify-center gap-x-4 md:grid-cols-[2fr_3fr] md:gap-x-5 gap-y-1">
+    {
+      creditos.map((c) => (
+        <>
+          <dt class="self-center text-right text-muted">{c.rol}</dt>
+          <dd>
+            <a
+              href={c.href}
+              target={c.href.startsWith('mailto:') ? undefined : '_blank'}
+              rel="noopener"
+              class="inline-flex min-h-12 items-center text-[15px] font-medium md:text-base underline-offset-4 hover:underline"
+            >
+              {c.texto}
             </a>
-          </li>
-        ))
-      }
-    </ul>
-    <p>
-      {sitio.ciudad} ·{' '}
-      <a href={enlaceEmail()} class="inline-flex min-h-12 items-center underline-offset-4 hover:text-fg hover:underline"
-        >{sitio.contacto.email}</a
-      >
-    </p>
-  </div>
+          </dd>
+        </>
+      ))
+    }
+  </dl>
+  <p class="mt-10 text-center text-[15px] text-muted">© {anio} {sitio.nombre}. {sitio.ciudad}, Argentina.</p>
 </footer>

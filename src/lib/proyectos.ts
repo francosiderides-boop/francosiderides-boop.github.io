@@ -32,3 +32,10 @@ export function claveCategoria(categoria: string) {
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-|-$/g, '');
 }
+
+
+/** Portada de la tarjeta: el primer fotograma limpio o, si no hay, la miniatura. */
+export function portadaDe(p: Proyecto) {
+  const m = p.data.miniatura;
+  return p.data.cuadros[0] ?? (typeof m === 'string' ? m : m.src);
+}

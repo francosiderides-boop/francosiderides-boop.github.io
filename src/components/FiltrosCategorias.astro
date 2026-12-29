@@ -5,8 +5,10 @@ interface Props {
   categorias: string[];
   /** id de la grilla que se filtra */
   grilla: string;
+  /** Cantidad de trabajos por categoría */
+  cuentas?: Record<string, number>;
 }
-const { categorias, grilla } = Astro.props;
+const { categorias, grilla, cuentas = {} } = Astro.props;
 const opciones = [{ etiqueta: 'Todos', clave: 'todos' }, ...categorias.map((c) => ({ etiqueta: c, clave: claveCategoria(c) }))];
 ---
 
@@ -16,7 +18,7 @@ const opciones = [{ etiqueta: 'Todos', clave: 'todos' }, ...categorias.map((c) =
     <div
       role="group"
       aria-label="Filtrar por categoría"
-      class="sin-scrollbar -mx-5 flex snap-x snap-proximity gap-2.5 overflow-x-auto px-5 py-0.5 md:-mx-10 md:px-10 lg:mx-0 lg:flex-wrap lg:px-0"
+      class="sin-scrollbar -mx-5 flex snap-x snap-proximity scroll-px-5 gap-1.5 overflow-x-auto px-5 py-0.5 md:-mx-10 md:px-10 lg:mx-0 lg:flex-wrap lg:px-0"
     >
       {
         opciones.map((o, i) => (
@@ -24,16 +26,17 @@ const opciones = [{ etiqueta: 'Todos', clave: 'todos' }, ...categorias.map((c) =
             type="button"
             data-categoria={o.clave}
             aria-pressed={i === 0 ? 'true' : 'false'}
-            class="chip min-h-12 shrink-0 snap-start rounded-full border border-line px-[22px] font-semibold whitespace-nowrap transition-colors"
+            class:list={["chip flex min-h-12 shrink-0 snap-start items-baseline gap-2 rounded-ui px-4 pt-3 font-medium whitespace-nowrap transition-colors"]}
           >
             {o.etiqueta}
+            {cuentas[o.etiqueta] && <span class="cuenta text-sm font-medium tabular-nums">{cuentas[o.etiqueta]}</span>}
           </button>
         ))
       }
     </div>
     <label class="flex items-center gap-3 text-[15px] font-medium text-muted">
       Ordenar
-      <select data-orden class="campo h-12 w-auto pr-10 font-semibold">
+      <select data-orden class="campo h-12 w-auto pr-10 font-medium">
         <option value="desc">Más recientes primero</option>
         <option value="asc">Más antiguos primero</option>
       </select>
@@ -47,12 +50,14 @@ const opciones = [{ etiqueta: 'Todos', clave: 'todos' }, ...categorias.map((c) =
 
 <style>
   .chip[aria-pressed='true'] {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: var(--onaccent);
+    background: var(--fg);
+    color: var(--bg);
   }
   .chip[aria-pressed='false']:hover {
-    border-color: var(--fg);
+    background: var(--bg2);
+  }
+  .cuenta {
+    opacity: 0.6;
   }
 </style>
 
