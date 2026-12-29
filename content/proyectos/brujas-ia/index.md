@@ -27,4 +27,7 @@ stills:
 ficha:
   camara: ""
   equipo: ""
+fichaExtra:
+  - dato: Generación con IA
+    valor: Omni 1.2 Flash, en Google Flow
 ---
