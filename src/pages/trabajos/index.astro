@@ -20,7 +20,7 @@ if (proyectos.some((p) => p.data.categorias.length === 0)) extra.push('Sin categ
 
 <Base
   titulo="Trabajos"
-  descripcion={`Portfolio de ${sitio.nombre}: ${sitio.categorias.join(', ').toLowerCase()}.`}
+  descripcion={`Portfolio de ${sitio.nombre}: ${sitio.categorias.map((c) => c[0].toLowerCase() + c.slice(1)).join(', ')}.`}
 >
   <div class="pad-x pt-8 pb-[72px] md:pt-14 md:pb-24 lg:pt-[72px] lg:pb-[140px]">
     <div class="contenedor">
