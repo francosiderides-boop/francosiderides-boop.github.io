@@ -7,7 +7,7 @@ slug: "tres-jovenes-un-nino-y-una-vaca"
 anio: 2022
 categorias:
   - Ficción
-rol: "Dirección"
+rol: "Dirección · Coguionista"
 cliente: "" # COMPLETAR
 duracion: "15:12"
 destacado: true
@@ -16,7 +16,7 @@ publicado: true
 sinopsis: "Comedia negra y sátira. Tres jóvenes y un niño realizan un viaje en auto, pero nunca llegan a destino."
 
 premios:
-  - premio: Mejor Cortometraje Internacional
+  - premio: Mejor Ficción Internacional
     certamen: Festival Internacional Cortos de Vista, Perú 2023
 
 video: "https://www.youtube.com/watch?v=fwZimLORTLE"

@@ -46,6 +46,10 @@ const { color } = sitio;
     font-size: 15px;
     text-shadow: 0 1px 10px rgb(0 0 0 / 0.7);
     pointer-events: none;
+    transition: opacity 0.2s;
+  }
+  .rotulo[data-tapado] {
+    opacity: 0;
   }
   .corte {
     position: absolute;
@@ -108,9 +112,14 @@ const { color } = sitio;
     const reproducir = () => {
       if (visible && !quieto) video.play().catch(() => {});
     };
+    const [rotuloCrudo, rotuloFinal] = caja.querySelectorAll<HTMLElement>('.rotulo');
     const poner = (valor: number) => {
       control.value = String(valor);
       caja.style.setProperty('--x', `${control.value}%`);
+      // Cada rótulo se ve solo mientras la línea no lo pisa
+      const x = (Number(control.value) / 100) * caja.clientWidth;
+      rotuloCrudo.toggleAttribute('data-tapado', x < rotuloCrudo.offsetLeft + rotuloCrudo.offsetWidth + 8);
+      rotuloFinal.toggleAttribute('data-tapado', x > rotuloFinal.offsetLeft - 8);
       dibujar();
     };
     control.step = '0.1';

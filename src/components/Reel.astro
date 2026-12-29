@@ -177,6 +177,16 @@ const fuente = (v: string) => urlEmbebida(v)?.src ?? v;
       display: none;
     }
   }
+  /* Lugar para el cartel que agrega el plan gratis de Netlify, así no tapa la línea de tiempo */
+  :global(body:has(> #nl-badge-frame)) .linea {
+    margin-bottom: 64px;
+  }
+  @media (min-width: 1024px) {
+    :global(body:has(> #nl-badge-frame)) .linea {
+      margin-bottom: 0;
+      padding-right: 204px;
+    }
+  }
 </style>
 
 <script>

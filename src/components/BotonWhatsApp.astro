@@ -21,6 +21,10 @@ import { enlaceWhatsApp } from '../lib/sitio';
   .wa {
     transition: opacity 0.25s;
   }
+  /* El plan gratis de Netlify pone su cartel abajo a la derecha: el botón sube para que no lo tape */
+  :global(body:has(> #nl-badge-frame)) .wa {
+    bottom: calc(env(safe-area-inset-bottom) + 72px);
+  }
   .wa[data-oculto] {
     opacity: 0;
     pointer-events: none;
