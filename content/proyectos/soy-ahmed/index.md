@@ -13,9 +13,9 @@ sinopsis: "Cortometraje de ficción realizado en el marco del 48 Hour Film Proje
 
 # Laureles adaptados del diseño del 48 Hour Film Project
 premios:
-  - premio: Mejor Director
+  - premio: Mejor Dirección
     certamen: 48 Hour Film Project 2022
-    laurel: ./laurel-mejor-director.svg
+    laurel: ./laurel-mejor-direccion.svg
   - premio: Mejor Guion
     certamen: 48 Hour Film Project 2022
     laurel: ./laurel-mejor-guion.svg

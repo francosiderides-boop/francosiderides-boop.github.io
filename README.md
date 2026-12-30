@@ -75,7 +75,7 @@ miniatura: ./miniatura.jpg            # imagen de la tarjeta
 cuadros: [./cuadro-1.jpg, ./cuadro-2.jpg]  # opcional: fotogramas sin texto; el primero es la portada de la tarjeta
 afiche: ./afiche.png                  # opcional: afiche vertical, se ve en la página del trabajo
 premios:                              # opcional
-  - premio: Mejor Director
+  - premio: Mejor Dirección
     certamen: Nombre del festival 2026
 stills:                               # galería (podés poner las que quieras)
   - src: ./still-1.jpg
