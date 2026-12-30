@@ -20,8 +20,6 @@ premios:
     certamen: 48 Hour Film Project 2022
 
 video: https://www.youtube.com/watch?v=9xIuUD_gR7M
-# Fotogramas que se suceden en la portada con un movimiento suave (hasta tener el archivo del corto)
-secuencia: [./pileta-1.jpg, ./pileta-2.jpg, ./pileta-3.jpg]
 
 miniatura: ./miniatura.jpg
 # Fotogramas limpios (sin texto). El primero es la portada de la tarjeta.

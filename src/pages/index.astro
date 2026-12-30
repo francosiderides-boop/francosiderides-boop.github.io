@@ -7,7 +7,7 @@ import Reel from '../components/Reel.astro';
 import GrillaProyectos from '../components/GrillaProyectos.astro';
 import { sitio } from '../lib/sitio';
 import { carpetaDe, prepararImagen } from '../lib/imagenes';
-import { atributosAdelanto } from '../lib/video';
+import { urlEmbebida } from '../lib/video';
 import { obtenerProyectos, portadaDe } from '../lib/proyectos';
 
 const { inicio } = sitio;
@@ -39,18 +39,15 @@ const nombres = (
       <section aria-labelledby="titulo-premiado" class="bg-black text-[#f3f2ef]">
         <a href={`/trabajos/${premiado.id}/`} class="premiado pad-x block py-16 lg:py-28">
           <div class="contenedor grid gap-8 md:grid-cols-[3fr_2fr] md:items-center md:gap-12 lg:gap-20">
-            <div class="relative aspect-[1280/548] overflow-hidden rounded-ui" data-vt={premiado.id} {...atributosAdelanto(premiado.data)}>
-              {(premiado.data.secuencia.length ? premiado.data.secuencia : [portadaDe(premiado)]).map((src, i, todas) => (
-                <div class:list={['absolute inset-0', todas.length > 1 && 'paso']} style={`--i:${i};--n:${todas.length}`}>
-                  <Imagen
-                    src={src}
-                    carpeta={carpetaDe(premiado.filePath)}
-                    alt={i === 0 ? `Fotograma de ${premiado.data.titulo}` : ''}
-                    sizes="(min-width: 768px) 60vw, 100vw"
-                    clase="size-full object-cover"
-                  />
-                </div>
-              ))}
+            <div class="relative aspect-[1280/548] overflow-hidden rounded-ui" data-vt={premiado.id}>
+              <Imagen
+                src={`imagenes/inicio-${premiado.id}.jpg`}
+                carpeta="/config"
+                alt={`Fotograma de ${premiado.data.titulo}`}
+                sizes="(min-width: 768px) 60vw, 100vw"
+                clase="absolute inset-0 size-full object-cover"
+              />
+              <video data-src={urlEmbebida(`/inicio/${premiado.id}.mp4`)?.src} data-local={`/inicio/${premiado.id}.mp4`} muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" />
             </div>
             <div>
               <h2 id="titulo-premiado" class="titulo-pagina">
@@ -147,49 +144,23 @@ const nombres = (
   </section>
 </Base>
 
+<script>
+  import { moverAlVerse } from '../lib/moverAlVerse';
+  moverAlVerse('.premiado video');
+</script>
+
 <style>
-  /* Fotogramas que se suceden con un acercamiento lento. Cada uno aparece sobre el anterior. */
-  .paso:not(:first-child) {
+  .premiado video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
     opacity: 0;
+    transition: opacity 0.4s;
   }
-  @media (prefers-reduced-motion: no-preference) {
-    .paso {
-      --t: calc(var(--n) * 4s);
-      animation:
-        paso-ver var(--t) calc(var(--i) * 4s - 1s) infinite both,
-        paso-acercar var(--t) calc(var(--i) * 4s - 1s) linear infinite both;
-    }
-  }
-  /* 3 fotogramas de 4 s, con 1 s de fundido */
-  @keyframes paso-ver {
-    0% {
-      opacity: 0;
-      z-index: 1;
-    }
-    8.33%,
-    33.33% {
-      opacity: 1;
-      z-index: 1;
-    }
-    33.34%,
-    41.66% {
-      opacity: 1;
-      z-index: 0;
-    }
-    41.67%,
-    100% {
-      opacity: 0;
-      z-index: 0;
-    }
-  }
-  @keyframes paso-acercar {
-    0% {
-      transform: scale(1);
-    }
-    42%,
-    100% {
-      transform: scale(1.09);
-    }
+  .premiado video[data-listo] {
+    opacity: 1;
   }
   .premios li {
     padding: 0.45em 0;

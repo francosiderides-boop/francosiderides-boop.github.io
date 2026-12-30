@@ -22,7 +22,7 @@ export function moverAlVerse(selector: string) {
           }
           video.play().catch(() => {});
         }),
-      { rootMargin: '150px 0px' },
+      { rootMargin: '50% 0px' },
     );
     document.querySelectorAll(selector).forEach((v) => mirar.observe(v));
   }
