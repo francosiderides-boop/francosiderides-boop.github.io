@@ -2,7 +2,7 @@
 import Imagen from './Imagen.astro';
 import { type Proyecto, claveCategoria, portadaDe } from '../lib/proyectos';
 import { carpetaDe, prepararImagen } from '../lib/imagenes';
-import { atributosAdelanto } from '../lib/video';
+import { atributosAdelanto, urlEmbebida } from '../lib/video';
 
 interface Props {
   proyecto: Proyecto;
@@ -29,7 +29,7 @@ const Titulo = nivel;
 >
   <div
     class:list={['cuadro relative overflow-hidden rounded-ui bg-bg2', 'aspect-video']}
-    data-cuadros={otros.length ? otros.map((i) => i!.srcset.split(' ')[0] || i!.src).join('|') : undefined}
+    data-cuadros={otros.length && !data.previa ? otros.map((i) => i!.srcset.split(' ')[0] || i!.src).join('|') : undefined}
     data-vt={proyecto.id}
     {...grande && atributosAdelanto(data)}
   >
@@ -44,6 +44,11 @@ const Titulo = nivel;
     {
       !data.publicado && (
         <span class="absolute top-3 left-3 z-10 rounded-ui bg-[#c23] px-2.5 py-1 text-sm font-medium text-white">BORRADOR</span>
+      )
+    }
+    {
+      data.previa && (
+        <video class="previa" data-src={urlEmbebida(data.previa)?.src} data-local={data.previa} muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" />
       )
     }
     <span aria-hidden="true" class="cabezal"></span>
@@ -74,6 +79,18 @@ const Titulo = nivel;
     transform: translateX(var(--x, 0));
   }
   .tarjeta:hover .cuadro[data-listo] .cabezal {
+    opacity: 1;
+  }
+  .previa {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+  .previa[data-listo] {
     opacity: 1;
   }
   /* Adelanto de YouTube: se dibuja en 1280 × 720 y se achica, para que llegue en buena calidad */
@@ -164,6 +181,9 @@ const Titulo = nivel;
 </style>
 
 <script>
+  import { moverAlVerse } from '../lib/moverAlVerse';
+  moverAlVerse('.previa');
+
   // Al mover el mouse sobre la tarjeta se recorren los fotogramas del video, como en la línea de tiempo
   if (matchMedia('(hover: hover)').matches) {
     document.querySelectorAll<HTMLElement>('.tarjeta').forEach((tarjeta) => {
@@ -196,19 +216,21 @@ const Titulo = nivel;
       tarjeta.addEventListener('pointerleave', () => mostrar(0));
     });
   }
-  // Portada: las tarjetas con adelanto (y el trabajo premiado) muestran un tramo de su video de YouTube, sin sonido y de a una.
-  // Mientras carga, se corta o termina el tramo, se ve la imagen de siempre.
+  // Portada: las tarjetas con adelanto (y el trabajo premiado) muestran un tramo de su video de YouTube, sin sonido.
+  // Se preparan una pantalla antes de llegar, así ya se mueven al verlas. Mientras cargan, o si YouTube falla, queda la imagen.
   const conAdelanto = [...document.querySelectorAll<HTMLElement>('[data-youtube]')];
   const ahorro = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
   if (conAdelanto.length && !ahorro && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const CARTELES = 5000;
-    const crear = (cuadro: HTMLElement) => {
+    // Lo que tarda YouTube en sacar su título y su logo de encima del video
+    const CARTELES = 4500;
+    const preparar = (cuadro: HTMLElement) => {
       const { desde, hasta, zoom } = JSON.parse(cuadro.dataset.adelanto!);
       let iframe: HTMLIFrameElement | undefined;
-      let activo = false;
+      let cerca = false;
       let espera = 0;
-      const mandar = (func: string, args: unknown[] = []) =>
-        iframe?.contentWindow?.postMessage(JSON.stringify({ event: 'command', func, args }), '*');
+      let saludo = 0;
+      const enviar = (mensaje: object) => iframe?.contentWindow?.postMessage(JSON.stringify(mensaje), '*');
+      const mandar = (func: string, args: unknown[] = []) => enviar({ event: 'command', func, args });
       const tapar = () => {
         clearTimeout(espera);
         espera = 0;
@@ -217,6 +239,7 @@ const Titulo = nivel;
       const medir = () => cuadro.style.setProperty('--escala', String((cuadro.clientWidth / 1280) * zoom));
       addEventListener('message', (e) => {
         if (!iframe || e.source !== iframe.contentWindow || typeof e.data !== 'string') return;
+        clearInterval(saludo);
         let info: { playerState?: number; currentTime?: number } | undefined;
         try {
           info = JSON.parse(e.data).info;
@@ -225,87 +248,44 @@ const Titulo = nivel;
         }
         if (!info || typeof info !== 'object') return;
         if (info.playerState === 1) {
-          if (!activo) return mandar('pauseVideo');
+          if (!cerca) return mandar('pauseVideo');
           if (!espera) {
             mandar('unloadModule', ['captions']);
             espera = window.setTimeout(() => iframe?.setAttribute('data-visible', ''), CARTELES);
           }
         } else if (info.playerState !== undefined) tapar();
-        if (activo && (info.currentTime ?? 0) >= hasta) {
+        if (cerca && (info.currentTime ?? 0) >= hasta) {
           tapar();
           mandar('seekTo', [desde, true]);
-          vistas.set(cuadro, vistas.get(cuadro)! + 1);
-          terminado = true;
-          elegir();
         }
       });
-      return {
-        cuadro,
-        poner(si: boolean) {
-          if (si === activo) return;
-          activo = si;
-          if (!si) {
-            tapar();
-            mandar('pauseVideo');
-          } else if (iframe) mandar('playVideo');
-          else {
-            medir();
-            new ResizeObserver(medir).observe(cuadro);
-            iframe = document.createElement('iframe');
-            iframe.src = `https://www.youtube-nocookie.com/embed/${cuadro.dataset.youtube}?autoplay=1&mute=1&controls=0&playsinline=1&rel=0&iv_load_policy=3&disablekb=1&fs=0&enablejsapi=1&start=${desde}&origin=${location.origin}`;
-            iframe.allow = 'autoplay; encrypted-media';
-            iframe.referrerPolicy = 'strict-origin-when-cross-origin';
-            iframe.tabIndex = -1;
-            iframe.setAttribute('aria-hidden', 'true');
-            iframe.addEventListener('load', () => iframe!.contentWindow?.postMessage(JSON.stringify({ event: 'listening', id: 1 }), '*'));
-            cuadro.append(iframe);
-          }
-        },
+      const crear = () => {
+        medir();
+        new ResizeObserver(medir).observe(cuadro);
+        iframe = document.createElement('iframe');
+        iframe.src = `https://www.youtube-nocookie.com/embed/${cuadro.dataset.youtube}?autoplay=1&mute=1&controls=0&playsinline=1&rel=0&iv_load_policy=3&disablekb=1&fs=0&enablejsapi=1&start=${desde}&origin=${location.origin}`;
+        iframe.allow = 'autoplay; encrypted-media';
+        iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+        iframe.tabIndex = -1;
+        iframe.setAttribute('aria-hidden', 'true');
+        cuadro.append(iframe);
+        // Se repite hasta que el reproductor contesta: si llega antes de que esté listo, lo ignora
+        saludo = window.setInterval(() => enviar({ event: 'listening', id: 1 }), 250);
+      };
+      return (si: boolean) => {
+        cerca = si;
+        if (!si) {
+          tapar();
+          mandar('pauseVideo');
+        } else if (iframe) mandar('playVideo');
+        else crear();
       };
     };
-    // Cuántas veces se vio cada una, para que se turnen
-    const vistas = new Map(conAdelanto.map((c) => [c, 0]));
-    const adelantos = conAdelanto.map(crear);
-    let apuntado: HTMLElement | null = null;
-    let actual: HTMLElement | null = null;
-    let terminado = false;
-    // Se elige la que tiene el mouse encima; si no, sigue la actual hasta terminar su tramo y pasa a otra visible
-    const elegir = () => {
-      const distancia = (c: HTMLElement) => {
-        const r = c.getBoundingClientRect();
-        const visto = Math.min(r.bottom, innerHeight) - Math.max(r.top, 0);
-        return visto < r.height * 0.5 ? Infinity : Math.abs((r.top + r.bottom - innerHeight) / 2);
-      };
-      if (apuntado) actual = apuntado;
-      else if (!actual || terminado || distancia(actual) === Infinity)
-        actual =
-          conAdelanto
-            .filter((c) => distancia(c) < Infinity)
-            .sort((a, b) => vistas.get(a)! - vistas.get(b)! || distancia(a) - distancia(b))[0] ?? null;
-      terminado = false;
-      adelantos.forEach((a) => a.poner(a.cuadro === actual && !document.hidden));
-    };
-    let pendiente = 0;
-    const revisar = () => {
-      clearTimeout(pendiente);
-      pendiente = window.setTimeout(elegir, 180);
-    };
-    addEventListener('scroll', revisar, { passive: true });
-    addEventListener('resize', revisar);
-    document.addEventListener('visibilitychange', elegir);
-    conAdelanto.forEach((c) => {
-      const tarjeta = c.closest('.tarjeta, .premiado')!;
-      tarjeta.addEventListener('pointerenter', (e) => {
-        if ((e as PointerEvent).pointerType !== 'mouse') return;
-        apuntado = c;
-        revisar();
-      });
-      tarjeta.addEventListener('pointerleave', () => {
-        apuntado = null;
-        revisar();
-      });
-    });
-    elegir();
+    const controles = new Map(conAdelanto.map((c) => [c as Element, preparar(c)]));
+    const mirar = new IntersectionObserver((es) => es.forEach((e) => controles.get(e.target)!(e.isIntersecting)), { rootMargin: '100% 0px' });
+    const empezar = () => conAdelanto.forEach((c) => mirar.observe(c));
+    if (document.readyState === 'complete') empezar();
+    else addEventListener('load', empezar, { once: true });
   }
   // La imagen de la tarjeta elegida se transforma en el video de la página del proyecto
   addEventListener('pageswap', (e) => {

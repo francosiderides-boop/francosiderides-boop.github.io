@@ -38,8 +38,11 @@ const proyectos = defineCollection({
     formato: z.enum(['horizontal', 'vertical']).default('horizontal'),
     duracion: texto,
     // Tramo del video de YouTube que se ve en movimiento en la portada, en segundos.
-    // Los primeros 5 no se ven (YouTube muestra sus carteles). "zoom" tapa las franjas negras.
+    // Los primeros 5 no se ven (YouTube muestra sus carteles) y tiene que terminar antes del segundo 58:
+    // pasado el primer minuto, YouTube a veces no entrega el video. "zoom" tapa las franjas negras.
     adelanto: z.object({ desde: z.number(), hasta: z.number(), zoom: z.number().default(1) }).nullish(),
+    // Clip propio, corto y sin sonido, que se ve en movimiento en la tarjeta (ej. /previas/slug.mp4)
+    previa: texto,
     miniatura: imagen,
     // Fotogramas sin texto: el primero es la portada de la tarjeta; todos se recorren al pasar el mouse
     cuadros: z.array(z.string()).nullish().transform((v) => v ?? []),

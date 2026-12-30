@@ -1,5 +1,5 @@
 ---
-titulo: "Brujas + IA"
+titulo: "Recomendación de En Brujas"
 slug: brujas-ia
 anio: 2026
 categorias: [Generación con IA]
@@ -13,6 +13,8 @@ formato: vertical
 sinopsis: Una toma filmada en un escritorio se transforma con inteligencia artificial en un paseo nocturno en bote por los canales de Brujas. Cambian el fondo y la luz; la persona y sus gestos siguen siendo los mismos.
 
 video: /proyectos/brujas-ia/video.mp4
+# Clip corto sin sonido que se ve en movimiento en la tarjeta
+previa: /previas/brujas-ia.mp4
 miniatura: ./miniatura.jpg
 # Fotogramas limpios (sin texto). El primero es la portada de la tarjeta.
 cuadros: [./cuadro-1.jpg, ./cuadro-2.jpg, ./cuadro-3.jpg]
