@@ -11,13 +11,17 @@ publicado: true
 
 sinopsis: "Cortometraje de ficción realizado en el marco del 48 Hour Film Project Córdoba 2022: escrito, filmado y editado en 48 horas."
 
+# Laureles adaptados del diseño del 48 Hour Film Project
 premios:
   - premio: Mejor Director
     certamen: 48 Hour Film Project 2022
+    laurel: ./laurel-mejor-director.svg
   - premio: Mejor Guion
     certamen: 48 Hour Film Project 2022
+    laurel: ./laurel-mejor-guion.svg
   - premio: Segundo Mejor Corto
     certamen: 48 Hour Film Project 2022
+    laurel: ./laurel-segundo-mejor-corto.svg
 
 video: https://www.youtube.com/watch?v=9xIuUD_gR7M
 

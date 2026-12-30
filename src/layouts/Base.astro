@@ -44,7 +44,7 @@ const temaInicial = sitio.temaPorDefecto === 'claro' ? 'light' : sitio.temaPorDe
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/icono-telefono.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <meta name="theme-color" content="#0B0B0C" />
+    <meta name="theme-color" content={temaInicial === 'light' ? '#f1f0ee' : '#0b0b0c'} />
 
     <!-- Open Graph / redes sociales -->
     <meta property="og:type" content={tipo} />
@@ -68,6 +68,7 @@ const temaInicial = sitio.temaPorDefecto === 'claro' ? 'light' : sitio.temaPorDe
         var tema = guardado || temaInicial;
         if (tema === 'system') tema = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
         document.documentElement.dataset.theme = tema;
+        document.querySelector('meta[name=theme-color]').content = tema === 'dark' ? '#0b0b0c' : '#f1f0ee';
       } catch (e) {}
     </script>
   </head>

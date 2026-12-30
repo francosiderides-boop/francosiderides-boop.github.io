@@ -18,6 +18,9 @@ sinopsis: "Comedia negra y sátira. Tres jóvenes y un niño realizan un viaje e
 premios:
   - premio: Mejor Ficción Internacional
     certamen: Festival Internacional Cortos de Vista, Perú 2023
+    # Oficiales, del PDF de ganadores del festival
+    laurel: ./laurel.svg
+    logo: ./logo-festival.svg
 
 video: "https://www.youtube.com/watch?v=fwZimLORTLE"
 # Tramo que se ve en movimiento en la portada (segundos)

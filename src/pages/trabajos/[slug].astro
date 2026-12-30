@@ -50,6 +50,10 @@ const hayTexto = !!data.sinopsis || !!data.afiche || proyecto.body?.trim();
 const fotogramas = data.stills.length || vertical ? [] : data.cuadros;
 const roles = data.rol.split(' · ').filter(Boolean);
 const descripcion = data.sinopsis || `${data.titulo} (${data.anio}) — ${textoCategorias(proyecto)}.`;
+
+// Laureles y logos de festivales: van dentro de la página para que tomen el color del texto
+const dibujos = import.meta.glob<string>('/content/proyectos/*/*.svg', { query: '?raw', import: 'default', eager: true });
+const dibujo = (ruta: string) => dibujos[`${carpetaDe(proyecto.filePath)}/${ruta.replace('./', '')}`] ?? '';
 ---
 
 <Base
@@ -134,8 +138,22 @@ const descripcion = data.sinopsis || `${data.titulo} (${data.anio}) — ${textoC
           <ul aria-label="Premios" class:list={['mt-10 grid border-y border-line lg:mt-16', data.premios.length > 1 && 'md:grid-cols-3']}>
             {data.premios.map((p) => (
               <li class="premio py-6 lg:py-9">
+                {p.laurel ? (
+                  <div class="flex flex-col items-start gap-8 sm:flex-row sm:items-center sm:gap-14 lg:gap-20">
+                    <div role="img" aria-label={`${p.premio}, ${p.certamen}`} class="dibujo w-full max-w-[300px] lg:max-w-[360px]" set:html={dibujo(p.laurel)} />
+                    {p.logo && (
+                      <div>
+                        <div aria-hidden="true" class="dibujo w-[130px] lg:w-[150px]" set:html={dibujo(p.logo)} />
+                        <p class="mt-5 max-w-[26ch] text-muted">{p.certamen}</p>
+                      </div>
+                    )}
+                  </div>
+                ) : (
+                  <>
                 <span class="block font-display text-2xl leading-tight font-normal lg:text-[34px]">{p.premio}</span>
                 <span class="mt-2 block text-muted">{p.certamen}</span>
+                  </>
+                )}
               </li>
             ))}
           </ul>
@@ -208,6 +226,11 @@ const descripcion = data.sinopsis || `${data.titulo} (${data.anio}) — ${textoC
 </Base>
 
 <style>
+  .dibujo :global(svg) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
   /* La pantalla nunca es más alta que la ventana */
   .pantalla {
     max-width: calc((100svh - 150px) * 16 / 9);

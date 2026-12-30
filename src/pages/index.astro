@@ -36,7 +36,7 @@ const nombres = (
 
   {
     premiado && (
-      <section aria-labelledby="titulo-premiado" class="bg-black text-[#f3f2ef]">
+      <section aria-labelledby="titulo-premiado" class="bg-bg text-fg">
         <a href={`/trabajos/${premiado.id}/`} class="premiado pad-x block py-16 lg:py-28">
           <div class="contenedor grid gap-8 md:grid-cols-[3fr_2fr] md:items-center md:gap-12 lg:gap-20">
             <div class="relative aspect-[1280/548] overflow-hidden rounded-ui" data-vt={premiado.id}>
@@ -53,7 +53,7 @@ const nombres = (
               <h2 id="titulo-premiado" class="titulo-pagina">
                 {premiado.data.titulo}
               </h2>
-              <p class="mt-3 text-[#f3f2ef]/70 lg:text-lg">
+              <p class="mt-3 text-muted lg:text-lg">
                 {premiado.data.rol}. {premiado.data.premios[0].certamen}.
               </p>
               <ul class="premios mt-8 lg:mt-10">
@@ -92,10 +92,10 @@ const nombres = (
   <!-- NOMBRES: al pasar el mouse un fotograma del trabajo acompaña al cursor -->
   {
     nombres.length > 0 && (
-      <section aria-labelledby="titulo-nombres" class="nombres relative mt-24 overflow-hidden bg-[#0b0b0c] py-24 text-[#f3f2ef] lg:mt-40 lg:py-40">
+      <section aria-labelledby="titulo-nombres" class="nombres relative overflow-x-clip pt-24 lg:pt-40">
         <div class="pad-x relative">
           <div class="contenedor">
-            <h2 id="titulo-nombres" class="mb-8 text-lg text-[#f3f2ef]/70 lg:mb-12 lg:text-xl">
+            <h2 id="titulo-nombres" class="mb-8 text-lg text-muted lg:mb-12 lg:text-xl">
               {inicio.tituloNombres}
             </h2>
             <ul class="lista">
@@ -164,7 +164,7 @@ const nombres = (
   }
   .premios li {
     padding: 0.45em 0;
-    border-top: 1px solid rgb(243 242 239 / 0.2);
+    border-top: 1px solid var(--line);
   }
   .premiado:hover h2 {
     text-decoration: underline;

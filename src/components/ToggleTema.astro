@@ -39,6 +39,7 @@ const { clase = '', claseTexto = '' } = Astro.props;
       const html = document.documentElement;
       const nuevo = html.dataset.theme === 'dark' ? 'light' : 'dark';
       html.dataset.theme = nuevo;
+      document.querySelector<HTMLMetaElement>('meta[name=theme-color]')!.content = nuevo === 'dark' ? '#0b0b0c' : '#f1f0ee';
       try {
         localStorage.setItem('tema', nuevo);
       } catch {}
