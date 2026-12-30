@@ -117,8 +117,10 @@ const imagenes = (
 
 <script>
   const lb = document.getElementById('lightbox') as HTMLDialogElement | null;
-  const botones = [...document.querySelectorAll<HTMLButtonElement>('.galeria [data-indice]')];
-  if (lb && botones.length) {
+  const galerias = [...document.querySelectorAll<HTMLElement>('.galeria')].map((g) => [...g.querySelectorAll<HTMLButtonElement>('[data-indice]')]);
+  if (lb && galerias.length) {
+    // Cada galería de la página (proceso, stills) se recorre por separado
+    let botones = galerias[0];
     const img = lb.querySelector<HTMLImageElement>('[data-imagen]')!;
     const leyenda = lb.querySelector<HTMLElement>('[data-leyenda]')!;
     const contador = lb.querySelector<HTMLElement>('[data-contador]')!;
@@ -128,18 +130,21 @@ const imagenes = (
       actual = (i + botones.length) % botones.length;
       const b = botones[actual];
       img.src = b.dataset.src!;
-      if (b.dataset.srcset) img.srcset = b.dataset.srcset;
+      img.srcset = b.dataset.srcset ?? '';
       img.sizes = '100vw';
       img.alt = b.dataset.alt!;
       leyenda.textContent = b.dataset.alt!;
       contador.textContent = `${actual + 1} / ${botones.length}`;
     };
 
-    botones.forEach((b, i) =>
-      b.addEventListener('click', () => {
-        mostrar(i);
-        lb.showModal();
-      }),
+    galerias.forEach((grupo) =>
+      grupo.forEach((b, i) =>
+        b.addEventListener('click', () => {
+          botones = grupo;
+          mostrar(i);
+          lb.showModal();
+        }),
+      ),
     );
     lb.querySelector('[data-cerrar]')!.addEventListener('click', () => lb.close());
     lb.querySelector('[data-anterior]')!.addEventListener('click', () => mostrar(actual - 1));

@@ -98,6 +98,7 @@ Opcional: lo que escribas acá abajo aparece en la página, después de la sinop
 
 - `proceso`: explica el trabajo punto por punto. Cada punto lleva `titulo` y `texto`.
 - `disenos`: muestra por separado las piezas gráficas. Cada una lleva `titulo`, `texto`, `imagen` y, si está animada, un `video` corto que se repite sin sonido.
+- `etapas`: imágenes del proceso. Lleva un `titulo` y la lista `etapas`; cada una con `titulo`, `imagen` y `ancho` (`completo`, `medio` o `tercio`). Mirá `content/proyectos/terminal-de-omnibus-cordoba/index.md`.
 - `carruseles`: piezas gráficas en placas 4:5, con `titulo`, `texto` e `imagenes` (mirá `content/proyectos/oliva-arte-club/index.md`).
 - `cortes`: versiones verticales para redes, con `titulo`, `imagen`, `video` y `duracion`.
 

@@ -80,6 +80,15 @@ const proyectos = defineCollection({
       .array(z.object({ titulo: z.string(), texto, imagen: z.string(), video: texto }))
       .nullish()
       .transform((v) => v ?? []),
+    // Imágenes del proceso, paso a paso
+    etapas: z
+      .object({
+        titulo: z.string(),
+        etapas: z.array(
+          z.object({ titulo: z.string(), imagen: z.string(), ancho: z.enum(['completo', 'medio', 'tercio']).default('medio') }),
+        ),
+      })
+      .nullish(),
     // Versiones verticales para redes
     cortes: z
       .array(z.object({ titulo: z.string(), texto, imagen: z.string(), video: z.string(), duracion: texto }))

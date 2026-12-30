@@ -7,6 +7,7 @@ import Proceso from '../../components/Proceso.astro';
 import Disenos from '../../components/Disenos.astro';
 import Carruseles from '../../components/Carruseles.astro';
 import Cortes from '../../components/Cortes.astro';
+import Etapas from '../../components/Etapas.astro';
 import Galeria from '../../components/Galeria.astro';
 import FichaTecnica from '../../components/FichaTecnica.astro';
 import TarjetaInstagram from '../../components/TarjetaInstagram.astro';
@@ -215,6 +216,7 @@ const anchoParejo = (svg: string) => {
       <Disenos disenos={data.disenos} carpeta={carpeta} />
       <Carruseles carruseles={data.carruseles} carpeta={carpeta} />
       <Cortes cortes={data.cortes} carpeta={carpeta} proyecto={data.titulo} />
+      <Etapas etapas={data.etapas} carpeta={carpeta} />
       <Galeria stills={data.stills} carpeta={carpeta} titulo={data.titulo} vertical={vertical} />
 
     </div>
