@@ -1,5 +1,11 @@
 import { sitio } from './sitio';
 
+// Huella de cada video subido (la escribe scripts/publicar.mjs). Va en la dirección para que, al
+// reemplazar un video, nadie siga viendo el anterior guardado en la caché.
+const subidos = Object.values(
+  import.meta.glob<Record<string, { md5: string }>>('/.videos-subidos.json', { eager: true, import: 'default', exhaustive: true }),
+)[0];
+
 /** Atributos para que un cuadro de la portada muestre un tramo de su video de YouTube (ver TarjetaProyecto) */
 export function atributosAdelanto(data: { video: string[]; adelanto?: object | null }) {
   const id = data.adelanto && data.video[0]?.match(/(?:v=|youtu\.be\/)([\w-]+)/)?.[1];
@@ -16,7 +22,8 @@ export function urlEmbebida(url: string): { plataforma: 'YouTube' | 'Vimeo' | 'I
   // desde esa dirección (GitHub Pages) para no gastar el tráfico del hosting principal.
   if (/^\/[^/].*\.(mp4|webm|mov)$/i.test(url)) {
     const base = (sitio as { videosDesde?: string }).videosDesde?.replace(/\/$/, '') ?? '';
-    return { plataforma: 'archivo', src: base + url };
+    const md5 = base && subidos?.[url.slice(1)]?.md5;
+    return { plataforma: 'archivo', src: base + url + (md5 ? `?v=${md5.slice(0, 8)}` : '') };
   }
   let u: URL;
   try {
