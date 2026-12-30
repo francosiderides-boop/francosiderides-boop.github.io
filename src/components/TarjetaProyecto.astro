@@ -217,7 +217,7 @@ const Titulo = nivel;
     });
   }
   // Portada: las tarjetas con adelanto (y el trabajo premiado) muestran un tramo de su video de YouTube, sin sonido.
-  // Se preparan una pantalla antes de llegar, así ya se mueven al verlas. Mientras cargan, o si YouTube falla, queda la imagen.
+  // Se preparan más de dos pantallas antes de llegar, así ya se mueven al verlas. Mientras cargan, o si YouTube falla, queda la imagen.
   const conAdelanto = [...document.querySelectorAll<HTMLElement>('[data-youtube]')];
   const ahorro = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
   if (conAdelanto.length && !ahorro && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -282,7 +282,7 @@ const Titulo = nivel;
       };
     };
     const controles = new Map(conAdelanto.map((c) => [c as Element, preparar(c)]));
-    const mirar = new IntersectionObserver((es) => es.forEach((e) => controles.get(e.target)!(e.isIntersecting)), { rootMargin: '100% 0px' });
+    const mirar = new IntersectionObserver((es) => es.forEach((e) => controles.get(e.target)!(e.isIntersecting)), { rootMargin: '250% 0px' });
     const empezar = () => conAdelanto.forEach((c) => mirar.observe(c));
     if (document.readyState === 'complete') empezar();
     else addEventListener('load', empezar, { once: true });

@@ -6,7 +6,7 @@ categorias: [Videoclips]
 rol: Operador de cámara
 cliente: La Voz del Interior
 duracion: "16:48"
-destacado: true
+destacado: false
 publicado: true
 
 sinopsis: "Acústico de Axel en La Voz, con El motivo, Te voy a amar, Somos uno, Tu amor por siempre y Afinidad."

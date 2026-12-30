@@ -46,6 +46,8 @@ const proyectos = defineCollection({
     miniatura: imagen,
     // Fotogramas sin texto: el primero es la portada de la tarjeta; todos se recorren al pasar el mouse
     cuadros: z.array(z.string()).nullish().transform((v) => v ?? []),
+    // Fotogramas que se suceden en la portada, si es el trabajo premiado
+    secuencia: z.array(z.string()).nullish().transform((v) => v ?? []),
     // Afiche oficial (vertical)
     afiche: texto,
     // Premios y selecciones en festivales

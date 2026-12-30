@@ -40,13 +40,17 @@ const nombres = (
         <a href={`/trabajos/${premiado.id}/`} class="premiado pad-x block py-16 lg:py-28">
           <div class="contenedor grid gap-8 md:grid-cols-[3fr_2fr] md:items-center md:gap-12 lg:gap-20">
             <div class="relative aspect-[1280/548] overflow-hidden rounded-ui" data-vt={premiado.id} {...atributosAdelanto(premiado.data)}>
-              <Imagen
-                src={portadaDe(premiado)}
-                carpeta={carpetaDe(premiado.filePath)}
-                alt={`Fotograma de ${premiado.data.titulo}`}
-                sizes="(min-width: 768px) 60vw, 100vw"
-                clase="size-full object-cover"
-              />
+              {(premiado.data.secuencia.length ? premiado.data.secuencia : [portadaDe(premiado)]).map((src, i, todas) => (
+                <div class:list={['absolute inset-0', todas.length > 1 && 'paso']} style={`--i:${i};--n:${todas.length}`}>
+                  <Imagen
+                    src={src}
+                    carpeta={carpetaDe(premiado.filePath)}
+                    alt={i === 0 ? `Fotograma de ${premiado.data.titulo}` : ''}
+                    sizes="(min-width: 768px) 60vw, 100vw"
+                    clase="size-full object-cover"
+                  />
+                </div>
+              ))}
             </div>
             <div>
               <h2 id="titulo-premiado" class="titulo-pagina">
@@ -144,6 +148,49 @@ const nombres = (
 </Base>
 
 <style>
+  /* Fotogramas que se suceden con un acercamiento lento. Cada uno aparece sobre el anterior. */
+  .paso:not(:first-child) {
+    opacity: 0;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .paso {
+      --t: calc(var(--n) * 4s);
+      animation:
+        paso-ver var(--t) calc(var(--i) * 4s - 1s) infinite both,
+        paso-acercar var(--t) calc(var(--i) * 4s - 1s) linear infinite both;
+    }
+  }
+  /* 3 fotogramas de 4 s, con 1 s de fundido */
+  @keyframes paso-ver {
+    0% {
+      opacity: 0;
+      z-index: 1;
+    }
+    8.33%,
+    33.33% {
+      opacity: 1;
+      z-index: 1;
+    }
+    33.34%,
+    41.66% {
+      opacity: 1;
+      z-index: 0;
+    }
+    41.67%,
+    100% {
+      opacity: 0;
+      z-index: 0;
+    }
+  }
+  @keyframes paso-acercar {
+    0% {
+      transform: scale(1);
+    }
+    42%,
+    100% {
+      transform: scale(1.09);
+    }
+  }
   .premios li {
     padding: 0.45em 0;
     border-top: 1px solid rgb(243 242 239 / 0.2);

@@ -6,12 +6,14 @@ categorias: [Documental]
 rol: Filmación · Edición
 cliente: La Voz del Interior
 duracion: ""
-destacado: false
+destacado: true
 publicado: true
 
 sinopsis: Entrevista a Guillermo Francella por el estreno de "Homo Argentum", para La Voz del Interior.
 
 video: https://www.youtube.com/watch?v=JkoAUPzO1ng
+# Tramo que se ve en movimiento en la portada (segundos)
+adelanto: { desde: 1, hasta: 45 }
 
 miniatura: ./miniatura.jpg
 # Fotogramas limpios (sin texto). El primero es la portada de la tarjeta.

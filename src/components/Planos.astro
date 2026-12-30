@@ -85,6 +85,11 @@ const fuente = (v: string) => urlEmbebida(v)?.src ?? v;
     opacity: 0;
     transition: opacity 0.4s;
   }
+  /* Los apaisados se recortan de abajo, para no cortar cabezas */
+  .ancho .plano video,
+  .ancho .plano :global(img) {
+    object-position: top;
+  }
   .plano video[data-listo] {
     opacity: 1;
   }
