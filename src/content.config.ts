@@ -37,6 +37,9 @@ const proyectos = defineCollection({
     // "vertical" para reels y videos 9:16: cambia el reproductor y la galería
     formato: z.enum(['horizontal', 'vertical']).default('horizontal'),
     duracion: texto,
+    // Tramo del video de YouTube que se ve en movimiento en la portada, en segundos.
+    // Los primeros 5 no se ven (YouTube muestra sus carteles). "zoom" tapa las franjas negras.
+    adelanto: z.object({ desde: z.number(), hasta: z.number(), zoom: z.number().default(1) }).nullish(),
     miniatura: imagen,
     // Fotogramas sin texto: el primero es la portada de la tarjeta; todos se recorren al pasar el mouse
     cuadros: z.array(z.string()).nullish().transform((v) => v ?? []),

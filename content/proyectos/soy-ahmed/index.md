@@ -20,6 +20,8 @@ premios:
     certamen: 48 Hour Film Project 2022
 
 video: https://www.youtube.com/watch?v=9xIuUD_gR7M
+# Tramo que se ve en movimiento en la portada (segundos)
+adelanto: { desde: 96, hasta: 121, zoom: 1.02 }
 
 miniatura: ./miniatura.jpg
 # Fotogramas limpios (sin texto). El primero es la portada de la tarjeta.

@@ -51,6 +51,11 @@
   },
   "inicio": {
     "tituloDestacados": "Trabajos destacados",
+    "planos": [
+      ["barina-ano-nuevo"],
+      ["casa-foa", "hosteria-el-durazno", "por-que-no-dia-2"],
+      ["el-sabor-de-cada-mccafe"]
+    ],
     "ctaTitulo": "¿Tenés un proyecto en mente? Hablemos.",
     "ctaTexto": "Contame la idea, el plazo y el presupuesto aproximado. Respondo en menos de 24 horas.",
     "tituloNombres": "Pasaron por mi cámara y mi línea de tiempo",

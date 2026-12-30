@@ -18,6 +18,8 @@ sinopsis: "Podcast sobre maternidad en el que madres influencers y profesionales
   proyecto colaborativo entre Protectia y La Voz del Interior."
 
 video: "https://www.youtube.com/watch?v=SXk2AH3_wvQ"
+# Tramo que se ve en movimiento en la portada (segundos)
+adelanto: { desde: 1, hasta: 20 }
 
 miniatura: "/proyectos/reset-materno/portada.webp"
 # Fotogramas limpios (sin texto). El primero es la portada de la tarjeta.

@@ -7,7 +7,7 @@ slug: "casa-foa"
 anio: 2026
 categorias:
   - Comerciales
-rol: "" # COMPLETAR (ej. Director · Editor)
+rol: Filmación · Edición
 cliente: "" # COMPLETAR
 duracion: "2:10"
 destacado: false

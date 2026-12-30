@@ -1,5 +1,11 @@
 import { sitio } from './sitio';
 
+/** Atributos para que un cuadro de la portada muestre un tramo de su video de YouTube (ver TarjetaProyecto) */
+export function atributosAdelanto(data: { video: string[]; adelanto?: object | null }) {
+  const id = data.adelanto && data.video[0]?.match(/(?:v=|youtu\.be\/)([\w-]+)/)?.[1];
+  return id ? { 'data-youtube': id, 'data-adelanto': JSON.stringify(data.adelanto) } : {};
+}
+
 /**
  * Convierte un enlace de YouTube, Vimeo, Instagram o LinkedIn en la dirección del reproductor embebido.
  * Usa las versiones que no dejan cookies de seguimiento.

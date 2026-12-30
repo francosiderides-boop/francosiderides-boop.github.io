@@ -2,10 +2,12 @@
 import Base from '../layouts/Base.astro';
 import Imagen from '../components/Imagen.astro';
 import Color from '../components/Color.astro';
+import Planos from '../components/Planos.astro';
 import Reel from '../components/Reel.astro';
 import GrillaProyectos from '../components/GrillaProyectos.astro';
 import { sitio } from '../lib/sitio';
 import { carpetaDe, prepararImagen } from '../lib/imagenes';
+import { atributosAdelanto } from '../lib/video';
 import { obtenerProyectos, portadaDe } from '../lib/proyectos';
 
 const { inicio } = sitio;
@@ -13,7 +15,8 @@ const proyectos = await obtenerProyectos();
 const marcados = proyectos.filter((p) => p.data.destacado);
 // El trabajo con más premios va aparte, en grande
 const premiado = marcados.filter((p) => p.data.premios.length > 0).sort((a, b) => b.data.premios.length - a.data.premios.length)[0];
-const destacados = (marcados.length ? marcados : proyectos).filter((p) => p !== premiado).slice(0, 6);
+const enPlanos = new Set(inicio.planos.flat());
+const destacados = (marcados.length ? marcados : proyectos).filter((p) => p !== premiado && !enPlanos.has(p.id)).slice(0, 6);
 const primerAnio = Math.min(...proyectos.map((p) => p.data.anio));
 
 const nombres = (
@@ -36,7 +39,7 @@ const nombres = (
       <section aria-labelledby="titulo-premiado" class="bg-black text-[#f3f2ef]">
         <a href={`/trabajos/${premiado.id}/`} class="premiado pad-x block py-16 lg:py-28">
           <div class="contenedor grid gap-8 md:grid-cols-[3fr_2fr] md:items-center md:gap-12 lg:gap-20">
-            <div class="aspect-[1280/548] overflow-hidden rounded-ui" data-vt={premiado.id}>
+            <div class="relative aspect-[1280/548] overflow-hidden rounded-ui" data-vt={premiado.id} {...atributosAdelanto(premiado.data)}>
               <Imagen
                 src={portadaDe(premiado)}
                 carpeta={carpetaDe(premiado.filePath)}
@@ -66,17 +69,18 @@ const nombres = (
 
   {
     destacados.length > 0 && (
-      <section aria-labelledby="titulo-destacados" class="pad-x pt-20 lg:pt-36">
-        <div class="contenedor">
-          <div class="mb-10 flex flex-wrap items-end justify-between gap-x-10 gap-y-4 lg:mb-14">
-            <h2 id="titulo-destacados" class="titulo-seccion">
-              {inicio.tituloDestacados}
-            </h2>
-            <a href="/trabajos/" class="btn-borde">
+      <section aria-labelledby="titulo-destacados">
+        <h2 id="titulo-destacados" class="sr-only">
+          {inicio.tituloDestacados}
+        </h2>
+        <Planos proyectos={proyectos} />
+        <div class="pad-x pt-14 lg:pt-24">
+          <div class="contenedor">
+            <GrillaProyectos proyectos={destacados} montaje />
+            <a href="/trabajos/" class="btn-borde mt-12 lg:mt-16">
               Ver los {proyectos.length} trabajos
             </a>
           </div>
-          <GrillaProyectos proyectos={destacados} montaje />
         </div>
       </section>
     )

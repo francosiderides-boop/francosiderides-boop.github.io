@@ -1,0 +1,182 @@
+---
+// Portada: trabajos a todo el ancho, en movimiento y con el título encima.
+// Cada fila de sitio.json → inicio → planos lleva un trabajo (apaisado) o varios (verticales).
+import Imagen from './Imagen.astro';
+import { sitio } from '../lib/sitio';
+import { urlEmbebida } from '../lib/video';
+import type { Proyecto } from '../lib/proyectos';
+
+interface Props {
+  proyectos: Proyecto[];
+}
+const { proyectos } = Astro.props;
+const filas = sitio.inicio.planos
+  .map((fila) => fila.flatMap((id) => proyectos.find((p) => p.id === id) ?? []))
+  .filter((fila) => fila.length > 0);
+const fuente = (v: string) => urlEmbebida(v)?.src ?? v;
+---
+
+<div class="planos">
+  {
+    filas.map((fila) => (
+      <div class:list={['fila', fila.length > 1 ? 'verticales sin-scrollbar' : 'ancho']}>
+        {fila.map((p) => (
+          <article class="plano">
+            <Imagen
+              src={`imagenes/inicio-${p.id}.jpg`}
+              carpeta="/config"
+              alt=""
+              sizes={fila.length > 1 ? '(min-width: 768px) 33vw, 74vw' : '100vw'}
+              clase="absolute inset-0 size-full object-cover"
+            />
+            <video data-src={fuente(`/inicio/${p.id}.mp4`)} data-local={`/inicio/${p.id}.mp4`} muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" />
+            <div class="texto">
+              <h3 class="font-display font-light">
+                <a href={`/trabajos/${p.id}/`}>{p.data.titulo}</a>
+              </h3>
+              <p>{[p.data.cliente, p.data.rol].filter(Boolean).join('. ') || p.data.categorias.join(', ')}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    ))
+  }
+</div>
+
+<style>
+  .planos {
+    display: grid;
+    gap: 4px;
+    color: #f3f2ef;
+  }
+  .plano {
+    position: relative;
+    overflow: hidden;
+    background: #000;
+  }
+  .ancho .plano {
+    aspect-ratio: 4 / 3;
+  }
+  .verticales {
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+  }
+  .verticales .plano {
+    flex: 0 0 74%;
+    aspect-ratio: 4 / 5;
+    scroll-snap-align: start;
+  }
+  @media (min-width: 768px) {
+    .ancho .plano {
+      aspect-ratio: 2.2;
+    }
+    .verticales .plano {
+      flex: 1 1 0;
+    }
+  }
+  .plano video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+  .plano video[data-listo] {
+    opacity: 1;
+  }
+  .plano::after {
+    content: '';
+    position: absolute;
+    inset: 45% 0 0;
+    background: linear-gradient(transparent, rgb(0 0 0 / 0.72));
+    pointer-events: none;
+  }
+  .texto {
+    position: absolute;
+    z-index: 1;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    padding: 20px;
+  }
+  .texto h3 {
+    font-size: clamp(1.6rem, 2vw, 2.1rem);
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+  }
+  .texto a::after {
+    content: '';
+    position: absolute;
+    inset: -100vh 0 0;
+  }
+  .texto p {
+    margin-top: 8px;
+    font-size: 15px;
+    line-height: 1.4;
+    color: rgb(243 242 239 / 0.78);
+  }
+  @media (min-width: 1024px) {
+    .texto {
+      padding: 32px 40px;
+    }
+    .verticales .texto {
+      padding: 28px;
+    }
+    .verticales .plano:first-child .texto {
+      padding-left: 40px;
+    }
+    .ancho .texto h3 {
+      max-width: 18ch;
+      font-size: clamp(2.6rem, 4.4vw, 5rem);
+    }
+    .ancho .texto p {
+      font-size: 17px;
+    }
+  }
+  .plano:hover h3 {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.14em;
+  }
+  .plano:has(a:focus-visible) {
+    outline: 2px solid #f3f2ef;
+    outline-offset: -4px;
+  }
+  .texto a:focus-visible {
+    outline: none;
+  }
+</style>
+
+<script>
+  // Los videos se descargan al acercarse y solo se reproducen mientras se ven
+  const ahorro = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+  if (!ahorro && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const mirar = new IntersectionObserver(
+      (entradas) =>
+        entradas.forEach(({ target, isIntersecting }) => {
+          const video = target as HTMLVideoElement;
+          if (!isIntersecting) return video.pause();
+          if (!video.src) {
+            video.addEventListener('playing', () => (video.dataset.listo = ''), { once: true });
+            // Si la copia externa no responde, se usa la del propio sitio
+            video.addEventListener(
+              'error',
+              () => {
+                video.src = video.dataset.local!;
+                video.play().catch(() => {});
+              },
+              { once: true },
+            );
+            video.src = video.dataset.src!;
+          }
+          video.play().catch(() => {});
+        }),
+      { rootMargin: '150px 0px' },
+    );
+    document.querySelectorAll('.plano video').forEach((v) => mirar.observe(v));
+  }
+</script>

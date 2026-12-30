@@ -7,7 +7,7 @@ slug: "hosteria-el-durazno"
 anio: 2025
 categorias:
   - Comerciales
-rol: "" # COMPLETAR (ej. Director · Editor)
+rol: Filmación · Edición
 cliente: "" # COMPLETAR
 duracion: "1:07"
 destacado: true

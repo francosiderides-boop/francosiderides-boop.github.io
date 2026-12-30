@@ -20,6 +20,8 @@ premios:
     certamen: Festival Internacional Cortos de Vista, Perú 2023
 
 video: "https://www.youtube.com/watch?v=fwZimLORTLE"
+# Tramo que se ve en movimiento en la portada (segundos)
+adelanto: { desde: 145, hasta: 164, zoom: 1.36 }
 
 miniatura: "/proyectos/tres-jovenes-un-nino-y-una-vaca/portada.webp"
 # Fotogramas limpios (sin texto). El primero es la portada de la tarjeta.

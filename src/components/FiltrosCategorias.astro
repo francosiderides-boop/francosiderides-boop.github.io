@@ -13,7 +13,7 @@ const opciones = [{ etiqueta: 'Todos', clave: 'todos' }, ...categorias.map((c) =
 ---
 
 <div class="filtros mb-8" data-grilla={grilla}>
-  <div class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+  <div class="flex flex-col gap-4">
     <!-- En teléfono los botones se deslizan en horizontal -->
     <div
       role="group"
@@ -34,13 +34,19 @@ const opciones = [{ etiqueta: 'Todos', clave: 'todos' }, ...categorias.map((c) =
         ))
       }
     </div>
+    <div class="flex items-center justify-between gap-4">
+    <div role="group" aria-label="Forma de ver los trabajos" class="flex gap-5 text-[15px] font-medium">
+      <button type="button" data-vista="imagenes" aria-pressed="true" class="vista min-h-12">Imágenes</button>
+      <button type="button" data-vista="lista" aria-pressed="false" class="vista min-h-12">Lista</button>
+    </div>
     <label class="flex items-center gap-3 text-[15px] font-medium text-muted">
-      Ordenar
+      <span class="max-sm:sr-only">Ordenar</span>
       <select data-orden class="campo h-12 w-auto pr-10 font-medium">
-        <option value="desc">Más recientes primero</option>
-        <option value="asc">Más antiguos primero</option>
+        <option value="desc">Más recientes</option>
+        <option value="asc">Más antiguos</option>
       </select>
     </label>
+    </div>
   </div>
   <p data-resumen class="sr-only" aria-live="polite"></p>
 </div>
@@ -55,6 +61,18 @@ const opciones = [{ etiqueta: 'Todos', clave: 'todos' }, ...categorias.map((c) =
   }
   .chip[aria-pressed='false']:hover {
     background: var(--bg2);
+  }
+  .vista {
+    color: var(--muted);
+  }
+  .vista:hover,
+  .vista[aria-pressed='true'] {
+    color: var(--fg);
+  }
+  .vista[aria-pressed='true'] {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.45em;
   }
   .cuenta {
     opacity: 0.6;
@@ -103,8 +121,33 @@ const opciones = [{ etiqueta: 'Todos', clave: 'todos' }, ...categorias.map((c) =
     chips.forEach((c) => c.addEventListener('click', () => aplicar(c.dataset.categoria!, orden.value)));
     orden.addEventListener('change', () => aplicar(actual(), orden.value));
 
-    // Estado inicial desde la URL (?categoria=videoclips&orden=asc)
+    // Imágenes o lista
+    const vistas = [...caja.querySelectorAll<HTMLButtonElement>('[data-vista]')];
+    const ver = (vista: string) => {
+      grilla.toggleAttribute('data-lista', vista === 'lista');
+      vistas.forEach((v) => v.setAttribute('aria-pressed', String(v.dataset.vista === vista)));
+    };
+    vistas.forEach((v) =>
+      v.addEventListener('click', () => {
+        ver(v.dataset.vista!);
+        const url = new URL(location.href);
+        v.dataset.vista === 'lista' ? url.searchParams.set('vista', 'lista') : url.searchParams.delete('vista');
+        history.replaceState(null, '', url);
+      }),
+    );
+    // En la lista, la imagen del trabajo acompaña al mouse
+    grilla.addEventListener('pointermove', (e) => {
+      if (!grilla.hasAttribute('data-lista')) return;
+      const ancho = 360;
+      const alto = ancho * 0.5625;
+      const x = e.clientX + 32 + ancho > innerWidth - 16 ? e.clientX - ancho - 32 : e.clientX + 32;
+      grilla.style.setProperty('--px', `${x}px`);
+      grilla.style.setProperty('--py', `${Math.min(Math.max(e.clientY - alto / 2, 16), innerHeight - alto - 16)}px`);
+    });
+
+    // Estado inicial desde la URL (?categoria=videoclips&orden=asc&vista=lista)
     const params = new URLSearchParams(location.search);
+    if (params.get('vista') === 'lista') ver('lista');
     const inicial = params.get('categoria');
     orden.value = params.get('orden') === 'asc' ? 'asc' : 'desc';
     aplicar(chips.some((c) => c.dataset.categoria === inicial) ? inicial! : 'todos', orden.value, false);

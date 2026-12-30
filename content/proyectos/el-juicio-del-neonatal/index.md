@@ -16,6 +16,8 @@ premios:
     certamen: Categoría investigación periodística
 
 video: https://www.youtube.com/watch?v=OkmyJP5uPMw
+# Tramo que se ve en movimiento en la portada (segundos)
+adelanto: { desde: 30, hasta: 46, zoom: 1.36 }
 
 miniatura: ./miniatura.jpg
 stills: []

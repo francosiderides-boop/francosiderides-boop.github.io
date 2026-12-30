@@ -135,6 +135,7 @@ Todo está en **un solo archivo**: `config/sitio.json`. Lo que cambies ahí se a
 | Mensaje que se escribe solo en WhatsApp | `"contacto"` → `"mensajeWhatsapp"` |
 | Email | `"contacto"` → `"email"` |
 | Redes sociales | `"redes"`: nombre, usuario y enlace de cada una. Podés agregar o quitar. |
+| Trabajos en movimiento de la portada | `"inicio"` → `"planos"` (cada uno necesita `public/inicio/<slug>.mp4` y `config/imagenes/inicio-<slug>.jpg`) |
 | Categorías de trabajos | `"categorias"` |
 | Servicios de la portada | `"servicios"` |
 | Textos de "Sobre mí" | `"sobreMi"` → `"titulo"`, `"parrafos"`, `"columnas"` |
