@@ -22,6 +22,14 @@ premios:
     laurel: ./laurel.svg
     logo: ./logo-festival.svg
 
+selecciones:
+  - premio: Selección oficial
+    certamen: 1° Festival de Cine de Ezeiza, 2023
+    laurel: ./laurel-ezeiza.svg
+  - premio: Muestra
+    certamen: Festival REC 14
+    laurel: ./laurel-rec.svg
+
 video: "https://www.youtube.com/watch?v=fwZimLORTLE"
 # Tramo que se ve en movimiento en la portada (segundos)
 adelanto: { desde: 26, hasta: 57, zoom: 1.36 }

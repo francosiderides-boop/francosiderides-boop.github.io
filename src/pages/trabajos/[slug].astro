@@ -54,6 +54,11 @@ const descripcion = data.sinopsis || `${data.titulo} (${data.anio}) — ${textoC
 // Laureles y logos de festivales: van dentro de la página para que tomen el color del texto
 const dibujos = import.meta.glob<string>('/content/proyectos/*/*.svg', { query: '?raw', import: 'default', eager: true });
 const dibujo = (ruta: string) => dibujos[`${carpetaDe(proyecto.filePath)}/${ruta.replace('./', '')}`] ?? '';
+// Los laureles tienen formas distintas: con la misma superficie se ven del mismo tamaño
+const anchoParejo = (svg: string) => {
+  const [, ancho, alto] = svg.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/) ?? [, '3', '2'];
+  return Math.round(Math.sqrt((62000 * Number(ancho)) / Number(alto)));
+};
 ---
 
 <Base
@@ -152,6 +157,24 @@ const dibujo = (ruta: string) => dibujos[`${carpetaDe(proyecto.filePath)}/${ruta
                   <>
                 <span class="block font-display text-2xl leading-tight font-normal lg:text-[34px]">{p.premio}</span>
                 <span class="mt-2 block text-muted">{p.certamen}</span>
+                  </>
+                )}
+              </li>
+            ))}
+          </ul>
+        )
+      }
+      {
+        data.selecciones.length > 0 && (
+          <ul aria-label="Selecciones en festivales" class:list={['flex flex-wrap items-center gap-x-14 gap-y-10 border-line py-8 lg:gap-x-20 lg:py-11', data.premios.length > 0 ? 'border-b' : 'mt-10 border-y lg:mt-16']}>
+            {data.selecciones.map((p) => (
+              <li class="max-w-full">
+                {p.laurel ? (
+                  <div role="img" aria-label={`${p.premio}, ${p.certamen}`} class="dibujo max-w-full" style={`width:${anchoParejo(dibujo(p.laurel))}px`} set:html={dibujo(p.laurel)} />
+                ) : (
+                  <>
+                    <span class="block font-display text-2xl">{p.premio}</span>
+                    <span class="mt-2 block text-muted">{p.certamen}</span>
                   </>
                 )}
               </li>

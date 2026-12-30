@@ -48,9 +48,14 @@ const proyectos = defineCollection({
     cuadros: z.array(z.string()).nullish().transform((v) => v ?? []),
     // Afiche oficial (vertical)
     afiche: texto,
-    // Premios y selecciones en festivales
+    // Premios en festivales
     premios: z
       // laurel y logo: dibujos .svg en la carpeta del trabajo (ej. ./laurel.svg)
+      .array(z.object({ premio: z.string(), certamen: texto, laurel: texto, logo: texto }))
+      .nullish()
+      .transform((v) => v ?? []),
+    // Selecciones oficiales y muestras (no son premios: van aparte)
+    selecciones: z
       .array(z.object({ premio: z.string(), certamen: texto, laurel: texto, logo: texto }))
       .nullish()
       .transform((v) => v ?? []),
